@@ -22,6 +22,7 @@
 - No public code release was found in the initial web search, so the method is implemented from the paper text.
 - The clinical brachytherapy data are private/anonymized and not available, so the first reproducible target uses the public analytic Branin-Currin benchmark.
 - The paper reports key simulation numbers in figures rather than tables; `scoring/reference.json` uses visually approximated values from Figure 3.
+- Job `c99847f8-105` failed before running the experiment because Apptainer did not include `/home/user` on Python's import path for `data.benchmarks`. Fixed by exporting `PYTHONPATH=/home/user` in entry scripts and adding package markers.
 
 ## Deviations from Paper
 

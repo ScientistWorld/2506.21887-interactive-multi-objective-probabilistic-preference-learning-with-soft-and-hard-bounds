@@ -24,6 +24,7 @@ set -e
 
 cd /home/user
 
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 mkdir -p scoring
 
 INPUT_PATH="${1:-outputs/active_mosh_branin_currin.json}"
