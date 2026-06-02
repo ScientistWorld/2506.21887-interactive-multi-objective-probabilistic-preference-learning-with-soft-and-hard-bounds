@@ -2,36 +2,28 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Active-MoSH method code runs end-to-end on the Branin-Currin synthetic benchmark at reduced scale.
+- The evaluator reads method artifacts from `outputs/` and writes `scoring/scores.json` without importing from `method/`.
+- A modest local sanity check separated Active-T-MoSH, Active-MoSH, pairwise, and random baselines in the expected direction.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- Local sanity check only, not final submitted scores: Active-T-MoSH > Active-MoSH > pairwise > uniform random on a 2-seed, 20x20 grid configuration.
+- Paper Figure 3 target for Branin-Currin is approximately 0.90 SHF Utility Ratio for Active-MoSH and 0.98 for Active-T-MoSH after 10 interaction units.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the configured CPU job through `scripts/reproduce.sh`.
+- Validate `scoring/scores.json` with `python validate.py --compare` after the job completes.
+- If the core claim is supported, update milestone to `core_claim`; otherwise diagnose and iterate.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- No public code release was found in the initial web search, so the method is implemented from the paper text.
+- The clinical brachytherapy data are private/anonymized and not available, so the first reproducible target uses the public analytic Branin-Currin benchmark.
+- The paper reports key simulation numbers in figures rather than tables; `scoring/reference.json` uses visually approximated values from Figure 3.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The reproduction uses a finite candidate grid for Branin-Currin instead of BoTorch continuous acquisition optimization. This scales the search resource while preserving the paper's GP-UCB random scalarization, posterior sampling, SHF utility, feedback interpretation, and sparse selection procedure.
+- The first submitted experiment covers Branin-Currin only. Four Bar Truss, DTLZ2, brachytherapy, and the user study remain for later expansion.

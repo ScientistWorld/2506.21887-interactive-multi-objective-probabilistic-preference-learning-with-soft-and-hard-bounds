@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+INPUT_PATH="${1:-outputs/active_mosh_branin_currin.json}"
+python eval/evaluate_outputs.py --input "$INPUT_PATH" --scores scoring/scores.json

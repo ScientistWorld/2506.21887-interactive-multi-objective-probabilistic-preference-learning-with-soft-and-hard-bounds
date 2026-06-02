@@ -18,7 +18,4 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/method.sh --seeds "${SEEDS:-5}" --grid-size "${GRID_SIZE:-32}" --interactions "${INTERACTIONS:-5}" --dense-steps "${DENSE_STEPS:-14}"

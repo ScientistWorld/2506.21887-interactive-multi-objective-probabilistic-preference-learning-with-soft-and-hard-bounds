@@ -17,4 +17,5 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python method/active_mosh.py --output outputs/baseline_branin_currin.json --seeds "${2:-5}" --interactions 5 --dense-steps 14
+bash scripts/evaluate.sh outputs/baseline_branin_currin.json

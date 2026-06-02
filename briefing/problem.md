@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can an interactive system help a decision-maker identify a preferred point on an expensive multi-objective Pareto frontier when the decision-maker can only inspect a small number of candidate tradeoffs?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+High-stakes domains such as treatment planning and engineering design require balancing competing objectives under limited evaluation and human attention budgets. A good system should guide the user toward high-value tradeoffs while avoiding exhaustive frontier exploration.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The system should reach a high utility point quickly under a fixed interaction budget, use only a limited number of evaluated candidates, and remain robust across different hidden preferences and objective tradeoff surfaces.
