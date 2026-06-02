@@ -13,9 +13,9 @@
           "total_evaluations": 38.0
         },
         "pairwise": {
-          "shf_utility_ratio": 0.9958375456795002,
-          "shf_utility_ratio_stderr": 0.003387637154013219,
-          "total_evaluations": 33.0
+          "shf_utility_ratio": 0.9555422274631924,
+          "shf_utility_ratio_stderr": 0.005749510228736153,
+          "total_evaluations": 18.0
         },
         "uniform_random": {
           "shf_utility_ratio": 0.9552788387525668,
