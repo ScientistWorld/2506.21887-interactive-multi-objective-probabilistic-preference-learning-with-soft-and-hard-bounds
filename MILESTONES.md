@@ -20,4 +20,4 @@
 - `python validate.py --compare` passes, including import separation checks and comparison against `scoring/reference.json`.
 
 ## Stop Justification
-- Minimum target reached: the reusable environment reproduces the paper's central Active-MoSH/T-MoSH claim on the Branin-Currin benchmark at reduced finite-candidate scale.
+- Completed at milestone `core_claim`.

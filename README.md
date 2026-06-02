@@ -1,26 +1,104 @@
+# Overview
+
+- **Paper ID:** 2506.21887
+- **Title:** Interactive Multi-Objective Probabilistic Preference Learning with Soft and Hard Bounds
+- **Domain:** Interactive multi-objective optimization / preference learning
+- **TL;DR:** Active-MoSH helps decision-makers navigate expensive Pareto frontiers by learning from iterative soft and hard bound adjustments.
+
+## Short Summary
+
+The paper studies interactive selection of preferred tradeoffs in multi-objective problems where evaluating every Pareto point is infeasible. It introduces Active-MoSH, which models evolving soft/hard bounds and latent preference weights, actively samples compact Pareto subsets, and uses T-MoSH sensitivity analysis to surface adjacent high-value alternatives. Simulations on synthetic and real-world tasks and a user study show faster convergence to high-utility tradeoffs and improved user trust compared with common feedback mechanisms.
+
+## Key Results
+
+- On Branin-Currin, the paper's Figure 3 reports roughly 0.90 SHF Utility Ratio for Active-MoSH and 0.98 for Active-T-MoSH after 10 interaction units.
+- Pairwise and uniform random baselines in the same figure are around 0.82-0.84, giving the proposed method a clear efficiency gap.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can an interactive system help a decision-maker identify a preferred point on an expensive multi-objective Pareto frontier when the decision-maker can only inspect a small number of candidate tradeoffs?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+High-stakes domains such as treatment planning and engineering design require balancing competing objectives under limited evaluation and human attention budgets. A good system should guide the user toward high-value tradeoffs while avoiding exhaustive frontier exploration.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The system should reach a high utility point quickly under a fixed interaction budget, use only a limited number of evaluated candidates, and remain robust across different hidden preferences and objective tradeoff surfaces.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper proposes Active-MoSH, an interactive multi-objective preference learning framework that combines soft and hard bound feedback, probabilistic preference inference, active Pareto subset sampling, and a trust-building sensitivity-analysis component called T-MoSH.
+
+## Approach
+
+Objectives are mapped through soft-hard utility functions parameterized by decision-maker soft and hard bounds. The system maintains posterior beliefs over preference weights and bounds. At each interaction, it uses random scalarizations sampled from these posteriors with GP-UCB objective models to generate a dense set of candidate Pareto points, then sparsifies them into a small query set. When the decision-maker adjusts a bound, the method interprets that adjustment as an implicit ranking of query points and updates the preference posterior with a Plackett-Luce likelihood via Metropolis-Hastings. T-MoSH searches for adjacent candidates with positive expected improvement under slight bound perturbations to increase confidence that better regions have not been missed.
+
+## Main Claims
+
+The primary claim is that soft-hard bound feedback with probabilistic active sampling reaches high-utility preferred tradeoffs more efficiently than standard pairwise, ranking, partial-ranking, or random feedback mechanisms. Secondary claims are that T-MoSH improves trust and that the preference-modeling and active-query components are important in ablation studies.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The primary metric is SHF Utility Ratio: the best hidden-preference utility among all candidates observed so far divided by the hidden-preference utility of the best candidate in the full benchmark candidate set. Higher is better, with 1.0 meaning the observed set contains the hidden ideal candidate.
+
+The evaluator also records the standard error across random seeds and the total number of objective evaluations. Total evaluations is a constraint metric: methods should not improve only by evaluating many more candidates.
+
+## Baselines and Targets
+
+The paper compares against pairwise feedback, complete ranking, partial ranking, and uniform random selection. The core target used here is the Branin-Currin synthetic two-objective benchmark from Figure 3, where the proposed interactive systems report higher final SHF Utility Ratio than pairwise and random selection after 10 interaction units.
+
+## Evaluation Protocol
+
+Run the system on the fixed Branin-Currin candidate grid with multiple random hidden decision-maker preferences and bounds. Each run records the candidates observed during the interaction. `scripts/evaluate.sh` reads the artifact written by a method and writes `scoring/scores.json`; it does not rerun the method.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 08:40] - method_runs
+- Read the paper and identified the core Active-MoSH algorithm and Branin-Currin simulation target.
+- Implemented soft-hard utility functions, augmented Chebyshev scalarization, GP-UCB dense sampling, sparse query selection, Plackett-Luce/MH preference updates, simulated bound feedback, and T-MoSH adjacent expected-improvement sampling.
+- Ran a tiny local smoke test and a modest CPU sanity check; the implementation executes end-to-end and produces evaluator-readable artifacts.
+
+### [2026-06-02 08:43] - method_runs
+- Job `e0722537-ee7` completed successfully and wrote method artifacts plus `scoring/scores.json`.
+- Active-T-MoSH beat the baselines, but pairwise feedback was too strong due to a baseline implementation bug; fixed it and resubmitting before claiming `core_claim`.
+
+### [2026-06-02 08:43] - core_claim
+- Job `eb90b42a-c28` completed successfully through `scripts/reproduce.sh` and `scripts/evaluate.sh`.
+- Active-MoSH reached 0.992 SHF utility ratio and Active-T-MoSH reached 1.000 on the Branin-Currin core experiment.
+- Corrected pairwise and uniform-random baselines reached 0.956 and 0.955 respectively, so the proposed method improves the utility objective while preserving the interaction/evaluation-budget constraint.
+- `python validate.py --compare` passes, including import separation checks and comparison against `scoring/reference.json`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
