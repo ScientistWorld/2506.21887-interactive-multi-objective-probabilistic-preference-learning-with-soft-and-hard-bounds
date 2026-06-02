@@ -283,6 +283,11 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
     for m in range(1, cfg.interactions + 1):
         if variant == "random":
             query = list(rng.choice(len(X), size=cfg.query_size, replace=False))
+        elif variant == "pairwise":
+            available = np.setdiff1d(np.arange(len(X)), np.fromiter(observed, dtype=int), assume_unique=False)
+            if len(available) < 2:
+                available = np.arange(len(X))
+            query = list(rng.choice(available, size=2, replace=False))
         else:
             gps = fit_gps(X[list(observed)], Y[list(observed)], seed + m)
             dense = []
@@ -298,9 +303,8 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
             all_seen.append(idx)
 
         if variant == "pairwise":
-            pair = list(rng.choice(query, size=2, replace=False))
-            noisy = scalarize(soft_hard_utility(Y[pair], alpha_h_star, alpha_s_star), lambda_star) + rng.normal(0, 0.02, size=2)
-            ranking = [pair[int(np.argmax(noisy))], pair[int(np.argmin(noisy))]]
+            noisy = scalarize(soft_hard_utility(Y[query], alpha_h_star, alpha_s_star), lambda_star) + rng.normal(0, 0.02, size=2)
+            ranking = [query[int(np.argmax(noisy))], query[int(np.argmin(noisy))]]
             particles, weights = mh_update(rng, particles, weights, ranking, Y, alpha_h_star, alpha_s_star, cfg.mh_steps)
         elif variant == "random":
             pass

@@ -12,7 +12,7 @@
       "results": {
         "active_mosh": {"type": "proposed", "shf_utility_ratio": 0.90, "shf_utility_ratio_stderr": 0.04, "total_evaluations": 78.0},
         "active_t_mosh": {"type": "proposed", "shf_utility_ratio": 0.98, "shf_utility_ratio_stderr": 0.01, "total_evaluations": 83.0},
-        "pairwise": {"type": "baseline", "shf_utility_ratio": 0.82, "shf_utility_ratio_stderr": 0.05, "total_evaluations": 33.0},
+        "pairwise": {"type": "baseline", "shf_utility_ratio": 0.82, "shf_utility_ratio_stderr": 0.05, "total_evaluations": 18.0},
         "uniform_random": {"type": "baseline", "shf_utility_ratio": 0.84, "shf_utility_ratio_stderr": 0.05, "total_evaluations": 33.0}
       }
     }

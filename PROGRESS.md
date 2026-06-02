@@ -10,6 +10,7 @@
 
 - Local sanity check only, not final submitted scores: Active-T-MoSH > Active-MoSH > pairwise > uniform random on a 2-seed, 20x20 grid configuration.
 - Paper Figure 3 target for Branin-Currin is approximately 0.90 SHF Utility Ratio for Active-MoSH and 0.98 for Active-T-MoSH after 10 interaction units.
+- Job `e0722537-ee7` completed and produced `scoring/scores.json`. Active-T-MoSH supported the core claim against pairwise and random, but plain Active-MoSH was slightly below pairwise because the pairwise baseline implementation mistakenly reused the proposed dense active sampler.
 
 ## Remaining
 
@@ -23,6 +24,7 @@
 - The clinical brachytherapy data are private/anonymized and not available, so the first reproducible target uses the public analytic Branin-Currin benchmark.
 - The paper reports key simulation numbers in figures rather than tables; `scoring/reference.json` uses visually approximated values from Figure 3.
 - Job `c99847f8-105` failed before running the experiment because Apptainer did not include `/home/user` on Python's import path for `data.benchmarks`. Fixed by exporting `PYTHONPATH=/home/user` in entry scripts and adding package markers.
+- Fixed the pairwise baseline after job `e0722537-ee7` so it now presents two pairwise candidates per interaction instead of using Active-MoSH dense/sparse query generation.
 
 ## Deviations from Paper
 
