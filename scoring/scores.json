@@ -1,0 +1,28 @@
+{
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 0.9920989621112254,
+          "shf_utility_ratio_stderr": 0.006384510493445238,
+          "total_evaluations": 33.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "total_evaluations": 38.0
+        },
+        "pairwise": {
+          "shf_utility_ratio": 0.9958375456795002,
+          "shf_utility_ratio_stderr": 0.003387637154013219,
+          "total_evaluations": 33.0
+        },
+        "uniform_random": {
+          "shf_utility_ratio": 0.9552788387525668,
+          "shf_utility_ratio_stderr": 0.022123649527050607,
+          "total_evaluations": 32.8
+        }
+      }
+    }
+  }
+}
