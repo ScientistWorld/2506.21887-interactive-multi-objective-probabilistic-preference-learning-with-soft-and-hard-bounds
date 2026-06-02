@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "CPU test job running the configured Branin-Currin Active-MoSH reproduction and evaluator."
+action: done
+milestone: core_claim
+notes: "Reproduced the core Branin-Currin Active-MoSH/T-MoSH claim with proposed methods beating pairwise and random baselines; environment and evaluator are packaged and validated."
