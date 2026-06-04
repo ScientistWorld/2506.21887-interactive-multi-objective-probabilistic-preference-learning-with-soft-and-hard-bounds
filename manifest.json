@@ -17,9 +17,9 @@
     ]
   },
   "reproduction": {
-    "milestone": "method_runs",
-    "status": "error",
-    "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 10:39 AM.",
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
     "scaffold": "codex",
     "model": "gpt-5.5",
     "profile": "gpt-5.5-low",
@@ -29,25 +29,25 @@
     "current_iteration_gpu_hours_used": 0.0,
     "total_gpu_hours_used": 0.0,
     "current_iteration_cpu_hours_used": 0.045,
-    "total_cpu_hours_used": 0.09,
+    "total_cpu_hours_used": 0.135,
     "gpu_budget": 15,
-    "duration_sec": 2879.6,
+    "duration_sec": 4288.7,
     "cost_usd": null,
-    "input_tokens": 6129648,
-    "output_tokens": 32715,
-    "cached_input_tokens": 5823616,
+    "input_tokens": 6506971,
+    "output_tokens": 34917,
+    "cached_input_tokens": 6119040,
     "cache_creation_tokens": null,
     "reasoning_tokens": 0,
-    "total_input_tokens": 6129648,
-    "num_turns": 102,
+    "total_input_tokens": 6506971,
+    "num_turns": 119,
     "duration_api_ms": null,
-    "num_runs": 2,
-    "iteration_count": 1,
+    "num_runs": 3,
+    "iteration_count": 2,
     "workflow": "standard",
     "workflow_step": 1,
-    "total_gpu_jobs": 6,
+    "total_gpu_jobs": 9,
     "time_breakdown": {
-      "working": 1807.120319366455
+      "working": 1407.9304780960083
     }
   },
   "agents": [
@@ -216,6 +216,89 @@
         }
       ],
       "progress_log": ""
+    },
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-low",
+      "effort": "low",
+      "role": "reproducer",
+      "is_iteration": true,
+      "iteration": 2,
+      "workflow": "standard",
+      "workflow_step": 1,
+      "started_at": 1780551492.7926834,
+      "finished_at": 1780552901.8470068,
+      "duration_sec": 1409.1,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 15,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.045,
+      "time_breakdown": {
+        "working": 1407.9304780960083
+      },
+      "cost_usd": null,
+      "input_tokens": 377323,
+      "output_tokens": 2202,
+      "cached_input_tokens": 295424,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 377323,
+      "num_turns": 17,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 16,
+        "file_edit": 1
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "c99847f8-105",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "310988b7",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 48.5,
+          "submitted_at": 1780389307.6809187,
+          "started_at": 1780389310.5813186,
+          "completed_at": 1780389359.0497653
+        },
+        {
+          "run_id": "e0722537-ee7",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "716bf9df",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 52.7,
+          "submitted_at": 1780389488.6701877,
+          "started_at": 1780389492.932535,
+          "completed_at": 1780389545.5912733
+        },
+        {
+          "run_id": "eb90b42a-c28",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "ec4f5fec",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.1,
+          "submitted_at": 1780389642.443796,
+          "started_at": 1780389665.7789884,
+          "completed_at": 1780389725.8362188
+        }
+      ],
+      "progress_log": "### [2026-06-02 08:40] - method_runs\n- Implemented Active-MoSH on the Branin-Currin benchmark with SHF utilities, GP-UCB random scalarization, sparse query selection, bound-feedback ranking, Plackett-Luce preference updates, and T-MoSH expected improvement.\n- Submitted CPU reproduction job and verified the method executes end-to-end in the container.\n\n### [2026-06-02 08:42] - core_claim\n- Completed job `eb90b42a-c28`, which ran the proposed methods and baselines and wrote `scoring/scores.json`.\n- Reproduced the core Branin-Currin interaction-efficiency claim: Active-MoSH and Active-T-MoSH achieved higher SHF Utility Ratio than pairwise and uniform random baselines while reporting total evaluations as a constraint metric.\n- `python validate.py --compare` passed with import separation and artifact-based evaluation checks."
     }
   ],
   "components": {
