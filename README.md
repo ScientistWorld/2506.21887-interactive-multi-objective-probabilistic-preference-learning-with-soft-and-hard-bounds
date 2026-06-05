@@ -127,6 +127,11 @@ Run the system on the fixed Branin-Currin candidate grid with multiple random hi
 - **Working time**: 30m | **GPU**: 0.0h
 - **Jobs**: 3 total (2 completed, 1 failed)
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
 
 ---
 
