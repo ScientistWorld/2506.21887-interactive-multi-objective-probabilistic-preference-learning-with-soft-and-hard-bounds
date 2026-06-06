@@ -23,6 +23,30 @@
           "total_evaluations": 33.0
         }
       }
+    },
+    "dtlz2_interaction_efficiency": {
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 0.9872543656674226,
+          "shf_utility_ratio_stderr": 0.012745634332577338,
+          "total_evaluations": 78.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 0.9872543656674226,
+          "shf_utility_ratio_stderr": 0.012745634332577338,
+          "total_evaluations": 82.8
+        },
+        "pairwise": {
+          "shf_utility_ratio": 0.24427629876961707,
+          "shf_utility_ratio_stderr": 0.04492479880835418,
+          "total_evaluations": 18.0
+        },
+        "uniform_random": {
+          "shf_utility_ratio": 0.36431435672030954,
+          "shf_utility_ratio_stderr": 0.041610691030960205,
+          "total_evaluations": 33.0
+        }
+      }
     }
   }
 }
