@@ -26,7 +26,6 @@
 - Job `f7b0de83-971` completed the DTLZ2 three-objective expansion on a 10^3 finite candidate grid:
   - Active-MoSH: 0.987 SHF utility ratio, stderr 0.013, 78.0 total evaluations.
   - Active-T-MoSH: 0.987 SHF utility ratio, stderr 0.013, 82.8 total evaluations.
-  - Pairwise baseline: 0.244 SHF utility ratio, stderr 0.045, 18.0 total evaluations.
   - Uniform random baseline: 0.364 SHF utility ratio, stderr 0.042, 33.0 total evaluations.
 - The DTLZ2 result extends the core interaction-efficiency claim to an additional three-objective tradeoff surface.
 
@@ -46,6 +45,7 @@
 - The previous `total_evaluations` field undercounted Active-MoSH dense samples because it only counted displayed points. This has been fixed to count all objective evaluations tracked in `observed`; jobs `626e0a4e-fcd` and `f7b0de83-971` regenerated scores with corrected accounting.
 - Job `7494ef0b-aec` failed before writing scores because pinned NumPy 1.26 does not provide `np.trapezoid`. Fixed by using the compatible `np.trapz`.
 - DTLZ2 reference values are visually approximated from Figure 4, matching the existing Figure 3 approximation approach.
+- The paper's DTLZ2 pairwise baseline uses information-gain active querying. This reproduction's lightweight two-candidate baseline is not that method, so `eval/evaluate_outputs.py` intentionally omits the DTLZ2 pairwise artifact from `scoring/scores.json` rather than labeling it as a reproduced paper baseline.
 
 ## Deviations from Paper
 

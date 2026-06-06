@@ -22,8 +22,14 @@ def main() -> None:
         "pairwise": "pairwise",
         "random": "uniform_random",
     }
+    experiment = artifact["experiment"]
     for source, target in name_map.items():
         if source not in summaries:
+            continue
+        if experiment == "dtlz2_interaction_efficiency" and source == "pairwise":
+            # The DTLZ2 paper baseline uses information-gain active pairwise
+            # querying. The lightweight two-candidate baseline artifact is not
+            # that method, so do not label or score it as the paper baseline.
             continue
         s = summaries[source]
         results[target] = {
@@ -38,7 +44,7 @@ def main() -> None:
         scores = json.loads(out.read_text())
     else:
         scores = {"experiments": {}}
-    scores.setdefault("experiments", {})[artifact["experiment"]] = {"results": results}
+    scores.setdefault("experiments", {})[experiment] = {"results": results}
     out.write_text(json.dumps(scores, indent=2))
 
 
