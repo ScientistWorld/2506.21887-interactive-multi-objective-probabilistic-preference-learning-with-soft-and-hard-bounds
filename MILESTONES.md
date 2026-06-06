@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -9,5 +9,10 @@
 - Active-MoSH and Active-T-MoSH exceed pairwise and uniform-random baselines on Branin-Currin SHF Utility Ratio while reporting the matching total objective evaluations constraint.
 - Added a DTLZ2 expansion target, but it is pending a new job before any `core_claim_plus` claim.
 
+### [2026-06-06 23:48] - core_claim_plus
+- Job `f7b0de83-971` completed successfully and validated both Branin-Currin and DTLZ2 experiments.
+- On DTLZ2, Active-MoSH and Active-T-MoSH reached 0.987 SHF Utility Ratio while pairwise and uniform random reached 0.244 and 0.364, respectively.
+- The DTLZ2 experiment preserves the total-evaluations constraint in `scoring/scores.json`, so the added setting supports the same interaction-efficiency claim beyond the minimum benchmark.
+
 ## Stop Justification
-- Current verified milestone is `core_claim`; higher milestones require the pending DTLZ2 expansion run.
+- Current verified milestone is `core_claim_plus`. Higher milestones would require adding further paper settings such as Four Bar Truss, private brachytherapy planning data, ablations, or the user study.

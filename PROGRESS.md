@@ -2,11 +2,11 @@
 
 ## What Works
 
-- Active-MoSH method code runs end-to-end on the Branin-Currin synthetic benchmark at reduced scale.
+- Active-MoSH method code runs end-to-end on the Branin-Currin and DTLZ2 synthetic benchmarks at reduced scale.
 - The evaluator reads method artifacts from `outputs/` and writes `scoring/scores.json` without importing from `method/`.
 - The submitted CPU reproduction job separates Active-T-MoSH, Active-MoSH, pairwise, and random baselines in the expected direction.
 - `python validate.py --compare` passes on the packaged environment.
-- After audit, fixed dense-candidate evaluation accounting, sparse query score normalization, random baseline duplicate sampling, script output-path handling, executable script bits, and dependency pinning. Job `626e0a4e-fcd` verified the corrected Branin-Currin scores.
+- After audit, fixed dense-candidate evaluation accounting, sparse query score normalization, random baseline duplicate sampling, script output-path handling, executable script bits, and dependency pinning. Job `626e0a4e-fcd` verified the corrected Branin-Currin scores, and job `f7b0de83-971` verified the DTLZ2 expansion.
 
 ## Results
 
@@ -23,12 +23,17 @@
   - Active-T-MoSH: 1.000 SHF utility ratio, stderr 0.000, 83.0 total evaluations.
   - Pairwise baseline: 0.956 SHF utility ratio, stderr 0.006, 18.0 total evaluations.
   - Uniform random baseline: 0.930 SHF utility ratio, stderr 0.024, 33.0 total evaluations.
-- Added a DTLZ2 three-objective expansion target from Figure 4; the pending CPU test uses a 10^3 finite candidate grid to keep the three-objective expansion within the one-hour test queue.
+- Job `f7b0de83-971` completed the DTLZ2 three-objective expansion on a 10^3 finite candidate grid:
+  - Active-MoSH: 0.987 SHF utility ratio, stderr 0.013, 78.0 total evaluations.
+  - Active-T-MoSH: 0.987 SHF utility ratio, stderr 0.013, 82.8 total evaluations.
+  - Pairwise baseline: 0.244 SHF utility ratio, stderr 0.045, 18.0 total evaluations.
+  - Uniform random baseline: 0.364 SHF utility ratio, stderr 0.042, 33.0 total evaluations.
+- The DTLZ2 result extends the core interaction-efficiency claim to an additional three-objective tradeoff surface.
 
 ## Remaining
 
-- Higher milestones require the pending DTLZ2 run, then additional paper settings such as Four Bar Truss, the clinical brachytherapy simulator, or the user study protocol.
-- The current environment is complete for the minimum reusable gym target: Branin-Currin interaction efficiency with proposed and baseline methods.
+- Higher milestones require additional paper settings such as Four Bar Truss, the clinical brachytherapy simulator, ablations, or the user study protocol.
+- The current environment is complete for a reusable gym target covering Branin-Currin and DTLZ2 interaction efficiency with proposed and baseline methods.
 
 ## Issues
 
@@ -38,11 +43,11 @@
 - Job `c99847f8-105` failed before running the experiment because Apptainer did not include `/home/user` on Python's import path for `data.benchmarks`. Fixed by exporting `PYTHONPATH=/home/user` in entry scripts and adding package markers.
 - Fixed the pairwise baseline after job `e0722537-ee7` so it now presents two pairwise candidates per interaction instead of using Active-MoSH dense/sparse query generation.
 - Job `eb90b42a-c28` stdout/stderr contained only scheduler metadata, but `result.json` reported exit code 0 and `scoring/scores.json` contains the completed experiment metrics.
-- The previous `total_evaluations` field undercounted Active-MoSH dense samples because it only counted displayed points. This has been fixed to count all objective evaluations tracked in `observed`; new scores are pending the fixed CPU rerun.
+- The previous `total_evaluations` field undercounted Active-MoSH dense samples because it only counted displayed points. This has been fixed to count all objective evaluations tracked in `observed`; jobs `626e0a4e-fcd` and `f7b0de83-971` regenerated scores with corrected accounting.
 - Job `7494ef0b-aec` failed before writing scores because pinned NumPy 1.26 does not provide `np.trapezoid`. Fixed by using the compatible `np.trapz`.
 - DTLZ2 reference values are visually approximated from Figure 4, matching the existing Figure 3 approximation approach.
 
 ## Deviations from Paper
 
 - The reproduction uses finite candidate grids for Branin-Currin and DTLZ2 instead of BoTorch continuous acquisition optimization. This scales the search resource while preserving the paper's GP-UCB random scalarization, posterior sampling, SHF utility, feedback interpretation, and sparse selection procedure.
-- The verified completed experiment covers Branin-Currin. DTLZ2 has been implemented as an analytic 10^3 finite-grid expansion and is pending a compute run. Four Bar Truss, brachytherapy, and the user study remain for later expansion.
+- The verified completed experiments cover Branin-Currin and DTLZ2. Four Bar Truss, brachytherapy, ablations, and the user study remain for later expansion.

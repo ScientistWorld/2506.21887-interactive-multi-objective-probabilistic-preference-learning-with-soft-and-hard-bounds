@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "CPU test job runs the Branin-Currin core experiment plus the new DTLZ2 three-objective expansion and validates both scores."
+action: done
+milestone: core_claim_plus
+notes: "Verified Active-MoSH on Branin-Currin and DTLZ2 with reproduced scores and packaged evaluation scripts."
