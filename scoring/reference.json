@@ -7,6 +7,11 @@
       "metrics": {
         "shf_utility_ratio": {"higher_is_better": true, "coefficient": 1.0},
         "shf_utility_ratio_stderr": {"higher_is_better": false, "coefficient": -0.1},
+        "auc_utility_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Area under the utility-ratio curve across interaction units, rewarding methods that reach good tradeoffs early rather than only at the final step."
+        },
         "total_evaluations": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
@@ -23,6 +28,11 @@
       "metrics": {
         "shf_utility_ratio": {"higher_is_better": true, "coefficient": 1.0},
         "shf_utility_ratio_stderr": {"higher_is_better": false, "coefficient": -0.1},
+        "auc_utility_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Area under the utility-ratio curve across interaction units, rewarding methods that reach good tradeoffs early rather than only at the final step."
+        },
         "total_evaluations": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
