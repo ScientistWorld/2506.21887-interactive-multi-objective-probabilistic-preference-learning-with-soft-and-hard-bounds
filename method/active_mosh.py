@@ -117,14 +117,19 @@ def choose_dense(
     unavailable: set[int],
     t: int,
 ) -> int:
+    available = np.ones(len(X), dtype=bool)
+    if unavailable:
+        available[list(unavailable)] = False
+    if not np.any(available):
+        raise RuntimeError("No unobserved candidates remain for dense Active-MoSH sampling.")
+
     lam = lambda_particles[rng.choice(len(lambda_particles), p=lambda_weights)]
     alpha_h, alpha_s = sample_alpha(rng, alpha_h_mu, alpha_s_mu)
     mu, std = gp_predict(gps, X)
     beta_t = np.sqrt(0.125 * np.log(2 * t + 1))
     optimistic_y = np.clip(mu + np.sqrt(beta_t) * std, 0.0, 1.0)
     scores = scalarize(soft_hard_utility(optimistic_y, alpha_h, alpha_s), lam)
-    if unavailable:
-        scores[list(unavailable)] = -np.inf
+    scores[~available] = -np.inf
     return int(np.argmax(scores))
 
 
@@ -134,7 +139,8 @@ def sparse_query(Y: np.ndarray, dense_idx: list[int], particles: np.ndarray, wei
     util = soft_hard_utility(Y[dense_idx], alpha_h, alpha_s)
     for lam in particles:
         scores = scalarize(util, lam)
-        candidate_scores.append(scores / max(np.max(scores), 1e-9))
+        shifted = scores - np.min(scores)
+        candidate_scores.append(shifted / max(np.ptp(scores), 1e-9))
     candidate_scores = np.asarray(candidate_scores)
     for _ in range(min(k, len(dense_idx))):
         best_i, best_value = None, -np.inf
@@ -282,7 +288,10 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
 
     for m in range(1, cfg.interactions + 1):
         if variant == "random":
-            query = list(rng.choice(len(X), size=cfg.query_size, replace=False))
+            available = np.setdiff1d(np.arange(len(X)), np.fromiter(observed, dtype=int), assume_unique=False)
+            if len(available) < cfg.query_size:
+                available = np.arange(len(X))
+            query = list(rng.choice(available, size=cfg.query_size, replace=False))
         elif variant == "pairwise":
             available = np.setdiff1d(np.arange(len(X)), np.fromiter(observed, dtype=int), assume_unique=False)
             if len(available) < 2:
@@ -292,6 +301,8 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
             gps = fit_gps(X[list(observed)], Y[list(observed)], seed + m)
             dense = []
             for t in range(1, cfg.dense_steps + 1):
+                if len(observed) >= len(X):
+                    break
                 idx = choose_dense(X, gps, rng, particles, weights, alpha_h, alpha_s, observed, t + m * 100)
                 dense.append(idx)
                 observed.add(idx)
@@ -332,7 +343,7 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
         "final_ratio": history[-1]["ratio"],
         "auc": float(np.trapezoid([p["ratio"] for p in history], [p["unit"] for p in history])),
         "best_possible_ratio": 1.0,
-        "total_evaluations": len(set(all_seen)),
+        "total_evaluations": len(observed),
         "history": history,
     }
 

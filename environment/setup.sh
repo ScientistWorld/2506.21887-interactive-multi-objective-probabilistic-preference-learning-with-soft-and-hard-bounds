@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system numpy scipy scikit-learn
+uv pip install --system numpy==1.26.4 scipy==1.11.4 scikit-learn==1.3.2

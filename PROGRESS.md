@@ -6,6 +6,7 @@
 - The evaluator reads method artifacts from `outputs/` and writes `scoring/scores.json` without importing from `method/`.
 - The submitted CPU reproduction job separates Active-T-MoSH, Active-MoSH, pairwise, and random baselines in the expected direction.
 - `python validate.py --compare` passes on the packaged environment.
+- After audit, fixed dense-candidate evaluation accounting, sparse query score normalization, random baseline duplicate sampling, script output-path handling, executable script bits, and dependency pinning. A CPU rerun has been submitted to regenerate scores with these fixes.
 
 ## Results
 
@@ -31,6 +32,7 @@
 - Job `c99847f8-105` failed before running the experiment because Apptainer did not include `/home/user` on Python's import path for `data.benchmarks`. Fixed by exporting `PYTHONPATH=/home/user` in entry scripts and adding package markers.
 - Fixed the pairwise baseline after job `e0722537-ee7` so it now presents two pairwise candidates per interaction instead of using Active-MoSH dense/sparse query generation.
 - Job `eb90b42a-c28` stdout/stderr contained only scheduler metadata, but `result.json` reported exit code 0 and `scoring/scores.json` contains the completed experiment metrics.
+- The previous `total_evaluations` field undercounted Active-MoSH dense samples because it only counted displayed points. This has been fixed to count all objective evaluations tracked in `observed`; new scores are pending the fixed CPU rerun.
 
 ## Deviations from Paper
 
