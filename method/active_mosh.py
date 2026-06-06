@@ -341,7 +341,7 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
         "seed": seed,
         "variant": variant,
         "final_ratio": history[-1]["ratio"],
-        "auc": float(np.trapezoid([p["ratio"] for p in history], [p["unit"] for p in history])),
+        "auc": float(np.trapz([p["ratio"] for p in history], [p["unit"] for p in history])),
         "best_possible_ratio": 1.0,
         "total_evaluations": len(observed),
         "history": history,

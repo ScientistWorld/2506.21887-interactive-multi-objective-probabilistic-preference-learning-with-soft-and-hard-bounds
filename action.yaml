@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU test job reruns the fixed Branin-Currin reproduction after correcting evaluation accounting and sparse query scoring."
+notes: "CPU test job reruns the fixed Branin-Currin reproduction after replacing np.trapezoid with compatible np.trapz."
