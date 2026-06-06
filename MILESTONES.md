@@ -15,4 +15,4 @@
 - The DTLZ2 experiment preserves the total-evaluations constraint in `scoring/scores.json`, so the added setting supports the same interaction-efficiency claim beyond the minimum benchmark. The paper's information-gain pairwise DTLZ2 baseline is retained in `reference.json` but is not scored because this reproduction does not implement that baseline.
 
 ## Stop Justification
-- Current verified milestone is `core_claim_plus`. Higher milestones would require adding further paper settings such as Four Bar Truss, private brachytherapy planning data, ablations, or the user study.
+- Completed at milestone `core_claim_plus`.

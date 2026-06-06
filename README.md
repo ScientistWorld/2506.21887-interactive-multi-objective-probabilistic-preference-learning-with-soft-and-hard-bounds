@@ -58,11 +58,11 @@ The evaluator also records the standard error across random seeds and the total 
 
 ## Baselines and Targets
 
-The paper compares against pairwise feedback, complete ranking, partial ranking, and uniform random selection. The core target used here is the Branin-Currin synthetic two-objective benchmark from Figure 3, where the proposed interactive systems report higher final SHF Utility Ratio than pairwise and random selection after 10 interaction units.
+The paper compares against pairwise feedback, complete ranking, partial ranking, and uniform random selection. The core target used here is the Branin-Currin synthetic two-objective benchmark from Figure 3, where the proposed interactive systems report higher final SHF Utility Ratio than pairwise and random selection after 10 interaction units. The expanded target adds the three-objective DTLZ2 benchmark from Figure 4.
 
 ## Evaluation Protocol
 
-Run the system on the fixed Branin-Currin candidate grid with multiple random hidden decision-maker preferences and bounds. Each run records the candidates observed during the interaction. `scripts/evaluate.sh` reads the artifact written by a method and writes `scoring/scores.json`; it does not rerun the method.
+Run the system on fixed analytic candidate grids with multiple random hidden decision-maker preferences and bounds. Each run records the candidates observed during the interaction. `scripts/evaluate.sh` reads the artifact written by a method and writes `scoring/scores.json`; it does not rerun the method.
 
 ---
 
@@ -132,12 +132,32 @@ Run the system on the fixed Branin-Currin candidate grid with multiple random hi
 - **Working time**: 30m | **GPU**: 0.0h
 - **Jobs**: 3 total (2 completed, 1 failed)
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 14m | **GPU**: 0.0h
+- **Jobs**: 6 total (4 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 23:39] - core_claim
+- Job `626e0a4e-fcd` completed successfully and regenerated `scoring/scores.json` with corrected evaluation accounting.
+- Active-MoSH and Active-T-MoSH exceed pairwise and uniform-random baselines on Branin-Currin SHF Utility Ratio while reporting the matching total objective evaluations constraint.
+- Added a DTLZ2 expansion target, but it is pending a new job before any `core_claim_plus` claim.
+
+### [2026-06-06 23:48] - core_claim_plus
+- Job `f7b0de83-971` completed successfully and validated both Branin-Currin and DTLZ2 experiments.
+- On DTLZ2, Active-MoSH and Active-T-MoSH reached 0.987 SHF Utility Ratio while pairwise and uniform random reached 0.244 and 0.364, respectively.
+- The DTLZ2 experiment preserves the total-evaluations constraint in `scoring/scores.json`, so the added setting supports the same interaction-efficiency claim beyond the minimum benchmark.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.
