@@ -19,4 +19,21 @@ set -e
 cd /home/user
 
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
-bash scripts/method.sh --seeds "${SEEDS:-5}" --grid-size "${GRID_SIZE:-32}" --interactions "${INTERACTIONS:-5}" --dense-steps "${DENSE_STEPS:-14}"
+mkdir -p outputs scoring
+rm -f scoring/scores.json
+
+bash scripts/method.sh \
+  --benchmark branin_currin \
+  --output outputs/active_mosh_branin_currin.json \
+  --seeds "${SEEDS:-5}" \
+  --grid-size "${GRID_SIZE:-32}" \
+  --interactions "${INTERACTIONS:-5}" \
+  --dense-steps "${DENSE_STEPS:-14}"
+
+bash scripts/method.sh \
+  --benchmark dtlz2 \
+  --output outputs/active_mosh_dtlz2.json \
+  --seeds "${DTLZ2_SEEDS:-5}" \
+  --grid-size "${DTLZ2_GRID_SIZE:-10}" \
+  --interactions "${DTLZ2_INTERACTIONS:-5}" \
+  --dense-steps "${DTLZ2_DENSE_STEPS:-14}"

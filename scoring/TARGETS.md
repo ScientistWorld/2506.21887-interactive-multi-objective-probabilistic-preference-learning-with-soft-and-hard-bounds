@@ -14,3 +14,13 @@ Checks that improvements do not come only from evaluating many more objective ca
 Checks whether performance is stable across hidden preference and bound seeds.
 - **Metric**: `shf_utility_ratio_stderr` (lower is better)
 - **Run**: `bash scripts/evaluate.sh <artifact.json>`
+
+## Secondary: dtlz2_interaction_efficiency
+Tests whether the same interactive system reaches the hidden preferred tradeoff on the paper's three-objective DTLZ2 benchmark.
+- **Metric**: `shf_utility_ratio` (higher is better)
+- **Run**: `bash scripts/evaluate.sh <artifact.json>`
+
+## Constraint: dtlz2_interaction_efficiency
+Checks that DTLZ2 improvements do not come only from evaluating many more objective candidates.
+- **Metric**: `total_evaluations` (lower is better when utility is comparable)
+- **Run**: `bash scripts/evaluate.sh <artifact.json>`

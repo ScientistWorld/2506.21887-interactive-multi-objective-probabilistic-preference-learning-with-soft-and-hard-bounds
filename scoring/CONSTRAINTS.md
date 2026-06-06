@@ -1,7 +1,7 @@
 # Scientist Constraints
 
 ## Benchmark
-Use the provided Branin-Currin candidate grid and objective transformation in `data/benchmarks.py`. Changing the benchmark, candidate density used by evaluation, or objective normalization would make scores incomparable.
+Use the provided Branin-Currin and DTLZ2 candidate grids and objective transformations in `data/benchmarks.py`. Changing the benchmark, candidate density used by evaluation, or objective normalization would make scores incomparable.
 
 ## Interaction Budget
 Use the same interaction budget and report the same `total_evaluations` metric. Improvements should reflect better candidate selection or preference learning, not simply showing the decision-maker many more points.

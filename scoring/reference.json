@@ -2,7 +2,7 @@
   "experiments": {
     "branin_currin_interaction_efficiency": {
       "description": "Branin-Currin two-objective simulated decision-maker interaction efficiency, approximated from Figure 3. Scores are SHF Utility Ratio after 10 interaction units; total evaluations is a resource/cognitive-load constraint.",
-      "weight": 1.0,
+      "weight": 0.6,
       "primary_metric": "shf_utility_ratio",
       "metrics": {
         "shf_utility_ratio": {"higher_is_better": true, "coefficient": 1.0},
@@ -14,6 +14,22 @@
         "active_t_mosh": {"type": "proposed", "shf_utility_ratio": 0.98, "shf_utility_ratio_stderr": 0.01, "total_evaluations": 83.0},
         "pairwise": {"type": "baseline", "shf_utility_ratio": 0.82, "shf_utility_ratio_stderr": 0.05, "total_evaluations": 18.0},
         "uniform_random": {"type": "baseline", "shf_utility_ratio": 0.84, "shf_utility_ratio_stderr": 0.05, "total_evaluations": 33.0}
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "description": "DTLZ2 three-objective simulated decision-maker interaction efficiency, approximated from Figure 4. Scores are SHF Utility Ratio after 10 interaction units; total evaluations is a resource/cognitive-load constraint.",
+      "weight": 0.4,
+      "primary_metric": "shf_utility_ratio",
+      "metrics": {
+        "shf_utility_ratio": {"higher_is_better": true, "coefficient": 1.0},
+        "shf_utility_ratio_stderr": {"higher_is_better": false, "coefficient": -0.1},
+        "total_evaluations": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "active_mosh": {"type": "proposed", "shf_utility_ratio": 0.98, "shf_utility_ratio_stderr": 0.01, "total_evaluations": 78.0},
+        "active_t_mosh": {"type": "proposed", "shf_utility_ratio": 0.87, "shf_utility_ratio_stderr": 0.08, "total_evaluations": 83.0},
+        "pairwise": {"type": "baseline", "shf_utility_ratio": 0.78, "shf_utility_ratio_stderr": 0.12, "total_evaluations": 18.0},
+        "uniform_random": {"type": "baseline", "shf_utility_ratio": 0.64, "shf_utility_ratio_stderr": 0.09, "total_evaluations": 33.0}
       }
     }
   }

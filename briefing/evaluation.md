@@ -8,8 +8,8 @@ The evaluator also records the standard error across random seeds and the total 
 
 ## Baselines and Targets
 
-The paper compares against pairwise feedback, complete ranking, partial ranking, and uniform random selection. The core target used here is the Branin-Currin synthetic two-objective benchmark from Figure 3, where the proposed interactive systems report higher final SHF Utility Ratio than pairwise and random selection after 10 interaction units.
+The paper compares against pairwise feedback, complete ranking, partial ranking, and uniform random selection. The core target used here is the Branin-Currin synthetic two-objective benchmark from Figure 3, where the proposed interactive systems report higher final SHF Utility Ratio than pairwise and random selection after 10 interaction units. The expanded target adds the three-objective DTLZ2 benchmark from Figure 4.
 
 ## Evaluation Protocol
 
-Run the system on the fixed Branin-Currin candidate grid with multiple random hidden decision-maker preferences and bounds. Each run records the candidates observed during the interaction. `scripts/evaluate.sh` reads the artifact written by a method and writes `scoring/scores.json`; it does not rerun the method.
+Run the system on fixed analytic candidate grids with multiple random hidden decision-maker preferences and bounds. Each run records the candidates observed during the interaction. `scripts/evaluate.sh` reads the artifact written by a method and writes `scoring/scores.json`; it does not rerun the method.

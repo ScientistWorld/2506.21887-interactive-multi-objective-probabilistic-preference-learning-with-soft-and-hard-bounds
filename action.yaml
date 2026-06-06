@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU test job reruns the fixed Branin-Currin reproduction after replacing np.trapezoid with compatible np.trapz."
+milestone: core_claim
+notes: "CPU test job runs the Branin-Currin core experiment plus the new DTLZ2 three-objective expansion and validates both scores."

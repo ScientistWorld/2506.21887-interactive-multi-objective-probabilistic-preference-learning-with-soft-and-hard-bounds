@@ -20,7 +20,7 @@ from scipy.special import logsumexp, ndtr
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import ConstantKernel, Matern, WhiteKernel
 
-from data.benchmarks import branin_currin, make_grid
+from data.benchmarks import branin_currin, dtlz2, make_grid
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -35,6 +35,7 @@ class Config:
     initial_points: int = 8
     lambda_particles: int = 80
     mh_steps: int = 35
+    benchmark: str = "branin_currin"
     output: str = "outputs/active_mosh_branin_currin.json"
 
 
@@ -79,6 +80,16 @@ def utility_ratio(Y_all: np.ndarray, selected_idx: list[int], lam: np.ndarray, a
     best_possible = np.max(scores_all)
     best_observed = np.max(scores_all[selected_idx])
     return float(np.clip(np.exp(8.0 * (best_observed - best_possible)), 0.0, 1.0))
+
+
+def load_benchmark(name: str, grid_size: int) -> tuple[np.ndarray, np.ndarray, str]:
+    if name == "branin_currin":
+        X = make_grid(grid_size, dims=2)
+        return X, branin_currin(X), "branin_currin_interaction_efficiency"
+    if name == "dtlz2":
+        X = make_grid(grid_size, dims=3)
+        return X, dtlz2(X), "dtlz2_interaction_efficiency"
+    raise ValueError(f"Unknown benchmark: {name}")
 
 
 def fit_gps(X_obs: np.ndarray, Y_obs: np.ndarray, seed: int) -> list[GaussianProcessRegressor]:
@@ -268,10 +279,10 @@ def tmosh_adjacent(
 
 def run_trial(seed: int, cfg: Config, variant: str) -> dict:
     rng = np.random.default_rng(seed)
-    X = make_grid(cfg.grid_size)
-    Y = branin_currin(X)
-    alpha_h_star = rng.uniform(0.05, 0.45, size=2)
-    alpha_s_star = rng.uniform(alpha_h_star + 0.30, 0.98, size=2)
+    X, Y, _ = load_benchmark(cfg.benchmark, cfg.grid_size)
+    objective_dim = Y.shape[1]
+    alpha_h_star = rng.uniform(0.05, 0.45, size=objective_dim)
+    alpha_s_star = rng.uniform(alpha_h_star + 0.30, 0.98, size=objective_dim)
     u = np.maximum(rng.normal(alpha_s_star, np.abs(alpha_s_star - alpha_h_star) / 3.0), 0.05)
     lambda_star = u / np.sum(u)
     ideal_idx = int(np.argmax(scalarize(soft_hard_utility(Y, alpha_h_star, alpha_s_star), lambda_star)))
@@ -280,9 +291,9 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
     init_idx = list(rng.choice(len(X), size=cfg.initial_points, replace=False))
     observed = set(init_idx)
     all_seen = init_idx.copy()
-    alpha_h = np.clip(alpha_h_star + rng.normal(0.08, 0.08, size=2), 0.0, 0.75)
-    alpha_s = np.clip(alpha_s_star + rng.normal(-0.05, 0.08, size=2), alpha_h + 0.12, 1.0)
-    particles = rng.dirichlet(np.ones(2), size=cfg.lambda_particles)
+    alpha_h = np.clip(alpha_h_star + rng.normal(0.08, 0.08, size=objective_dim), 0.0, 0.75)
+    alpha_s = np.clip(alpha_s_star + rng.normal(-0.05, 0.08, size=objective_dim), alpha_h + 0.12, 1.0)
+    particles = rng.dirichlet(np.ones(objective_dim), size=cfg.lambda_particles)
     weights = np.ones(cfg.lambda_particles) / cfg.lambda_particles
     history = [{"unit": 0, "ratio": utility_ratio(Y, all_seen, lambda_star, alpha_h_star, alpha_s_star)}]
 
@@ -314,7 +325,7 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
             all_seen.append(idx)
 
         if variant == "pairwise":
-            noisy = scalarize(soft_hard_utility(Y[query], alpha_h_star, alpha_s_star), lambda_star) + rng.normal(0, 0.02, size=2)
+            noisy = scalarize(soft_hard_utility(Y[query], alpha_h_star, alpha_s_star), lambda_star) + rng.normal(0, 0.02, size=len(query))
             ranking = [query[int(np.argmax(noisy))], query[int(np.argmin(noisy))]]
             particles, weights = mh_update(rng, particles, weights, ranking, Y, alpha_h_star, alpha_s_star, cfg.mh_steps)
         elif variant == "random":
@@ -368,12 +379,14 @@ def main() -> None:
     parser.add_argument("--interactions", type=int, default=Config.interactions)
     parser.add_argument("--dense-steps", type=int, default=Config.dense_steps)
     parser.add_argument("--query-size", type=int, default=Config.query_size)
+    parser.add_argument("--benchmark", choices=["branin_currin", "dtlz2"], default=Config.benchmark)
     args = parser.parse_args()
-    cfg = Config(output=args.output, seeds=args.seeds, grid_size=args.grid_size, interactions=args.interactions, dense_steps=args.dense_steps, query_size=args.query_size)
+    cfg = Config(output=args.output, seeds=args.seeds, grid_size=args.grid_size, interactions=args.interactions, dense_steps=args.dense_steps, query_size=args.query_size, benchmark=args.benchmark)
     variants = ["active_mosh", "active_t_mosh", "pairwise", "random"]
     all_trials = {name: [run_trial(10_000 + i, cfg, name) for i in range(cfg.seeds)] for name in variants}
+    _, _, experiment_name = load_benchmark(cfg.benchmark, cfg.grid_size)
     payload = {
-        "experiment": "branin_currin_interaction_efficiency",
+        "experiment": experiment_name,
         "config": cfg.__dict__,
         "summaries": {name: summarize(trials) for name, trials in all_trials.items()},
         "trials": all_trials,

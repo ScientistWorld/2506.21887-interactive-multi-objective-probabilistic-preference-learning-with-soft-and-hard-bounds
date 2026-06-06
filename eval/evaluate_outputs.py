@@ -32,15 +32,13 @@ def main() -> None:
             "total_evaluations": s["total_evaluations"],
         }
 
-    scores = {
-        "experiments": {
-            "branin_currin_interaction_efficiency": {
-                "results": results
-            }
-        }
-    }
     out = Path(args.scores)
     out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        scores = json.loads(out.read_text())
+    else:
+        scores = {"experiments": {}}
+    scores.setdefault("experiments", {})[artifact["experiment"]] = {"results": results}
     out.write_text(json.dumps(scores, indent=2))
 
 

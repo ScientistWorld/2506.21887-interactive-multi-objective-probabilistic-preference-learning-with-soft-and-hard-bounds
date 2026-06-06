@@ -5,10 +5,10 @@ from __future__ import annotations
 import numpy as np
 
 
-def make_grid(n_per_dim: int = 35) -> np.ndarray:
+def make_grid(n_per_dim: int = 35, dims: int = 2) -> np.ndarray:
     axis = np.linspace(0.0, 1.0, n_per_dim)
-    x1, x2 = np.meshgrid(axis, axis)
-    return np.column_stack([x1.ravel(), x2.ravel()])
+    meshes = np.meshgrid(*([axis] * dims))
+    return np.column_stack([m.ravel() for m in meshes])
 
 
 def branin_currin(X: np.ndarray) -> np.ndarray:
@@ -40,6 +40,27 @@ def branin_currin(X: np.ndarray) -> np.ndarray:
     branin_max = 1.0 - _normalize(branin)
     currin_max = _normalize(currin)
     return np.column_stack([branin_max, currin_max])
+
+
+def dtlz2(X: np.ndarray, objectives: int = 3) -> np.ndarray:
+    """Normalized DTLZ2 objectives, converted to a maximization benchmark.
+
+    The paper uses the BoTorch DTLZ2 synthetic problem as a three-objective
+    tradeoff surface. This finite-grid variant preserves the same analytic
+    objective geometry while scaling continuous optimization to reusable
+    candidate selection.
+    """
+    if objectives != 3:
+        raise ValueError("This reproduction currently supports three-objective DTLZ2.")
+    if X.shape[1] < objectives:
+        raise ValueError("DTLZ2 requires at least as many input dimensions as objectives.")
+
+    g = np.sum((X[:, objectives - 1:] - 0.5) ** 2, axis=1)
+    f1 = (1.0 + g) * np.cos(0.5 * np.pi * X[:, 0]) * np.cos(0.5 * np.pi * X[:, 1])
+    f2 = (1.0 + g) * np.cos(0.5 * np.pi * X[:, 0]) * np.sin(0.5 * np.pi * X[:, 1])
+    f3 = (1.0 + g) * np.sin(0.5 * np.pi * X[:, 0])
+    Y = np.column_stack([f1, f2, f3])
+    return np.column_stack([_normalize(Y[:, j]) for j in range(Y.shape[1])])
 
 
 def _normalize(values: np.ndarray) -> np.ndarray:

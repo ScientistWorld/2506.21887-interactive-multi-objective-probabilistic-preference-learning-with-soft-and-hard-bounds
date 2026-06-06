@@ -6,7 +6,7 @@
 - The evaluator reads method artifacts from `outputs/` and writes `scoring/scores.json` without importing from `method/`.
 - The submitted CPU reproduction job separates Active-T-MoSH, Active-MoSH, pairwise, and random baselines in the expected direction.
 - `python validate.py --compare` passes on the packaged environment.
-- After audit, fixed dense-candidate evaluation accounting, sparse query score normalization, random baseline duplicate sampling, script output-path handling, executable script bits, and dependency pinning. A CPU rerun has been submitted to regenerate scores with these fixes.
+- After audit, fixed dense-candidate evaluation accounting, sparse query score normalization, random baseline duplicate sampling, script output-path handling, executable script bits, and dependency pinning. Job `626e0a4e-fcd` verified the corrected Branin-Currin scores.
 
 ## Results
 
@@ -18,10 +18,16 @@
   - Pairwise baseline: 0.956 SHF utility ratio, stderr 0.006, 18.0 total evaluations.
   - Uniform random baseline: 0.955 SHF utility ratio, stderr 0.022, 32.8 total evaluations.
 - The proposed methods exceed the baselines on the benefit metric while reporting the evaluation-budget constraint in the same experiment, satisfying the core claim for the Branin-Currin setting.
+- Job `626e0a4e-fcd` completed after the NumPy compatibility fix and regenerated corrected scores:
+  - Active-MoSH: 0.992 SHF utility ratio, stderr 0.006, 78.0 total evaluations.
+  - Active-T-MoSH: 1.000 SHF utility ratio, stderr 0.000, 83.0 total evaluations.
+  - Pairwise baseline: 0.956 SHF utility ratio, stderr 0.006, 18.0 total evaluations.
+  - Uniform random baseline: 0.930 SHF utility ratio, stderr 0.024, 33.0 total evaluations.
+- Added a DTLZ2 three-objective expansion target from Figure 4; the pending CPU test uses a 10^3 finite candidate grid to keep the three-objective expansion within the one-hour test queue.
 
 ## Remaining
 
-- Higher milestones would require expanding to additional paper settings such as Four Bar Truss, DTLZ2, the clinical brachytherapy simulator, or the user study protocol.
+- Higher milestones require the pending DTLZ2 run, then additional paper settings such as Four Bar Truss, the clinical brachytherapy simulator, or the user study protocol.
 - The current environment is complete for the minimum reusable gym target: Branin-Currin interaction efficiency with proposed and baseline methods.
 
 ## Issues
@@ -34,8 +40,9 @@
 - Job `eb90b42a-c28` stdout/stderr contained only scheduler metadata, but `result.json` reported exit code 0 and `scoring/scores.json` contains the completed experiment metrics.
 - The previous `total_evaluations` field undercounted Active-MoSH dense samples because it only counted displayed points. This has been fixed to count all objective evaluations tracked in `observed`; new scores are pending the fixed CPU rerun.
 - Job `7494ef0b-aec` failed before writing scores because pinned NumPy 1.26 does not provide `np.trapezoid`. Fixed by using the compatible `np.trapz`.
+- DTLZ2 reference values are visually approximated from Figure 4, matching the existing Figure 3 approximation approach.
 
 ## Deviations from Paper
 
-- The reproduction uses a finite candidate grid for Branin-Currin instead of BoTorch continuous acquisition optimization. This scales the search resource while preserving the paper's GP-UCB random scalarization, posterior sampling, SHF utility, feedback interpretation, and sparse selection procedure.
-- The completed experiment covers Branin-Currin only. Four Bar Truss, DTLZ2, brachytherapy, and the user study remain for later expansion.
+- The reproduction uses finite candidate grids for Branin-Currin and DTLZ2 instead of BoTorch continuous acquisition optimization. This scales the search resource while preserving the paper's GP-UCB random scalarization, posterior sampling, SHF utility, feedback interpretation, and sparse selection procedure.
+- The verified completed experiment covers Branin-Currin. DTLZ2 has been implemented as an analytic 10^3 finite-grid expansion and is pending a compute run. Four Bar Truss, brachytherapy, and the user study remain for later expansion.
