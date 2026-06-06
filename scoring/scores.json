@@ -3,24 +3,24 @@
     "branin_currin_interaction_efficiency": {
       "results": {
         "active_mosh": {
-          "shf_utility_ratio": 0.9920989621112254,
-          "shf_utility_ratio_stderr": 0.006384510493445238,
-          "total_evaluations": 33.0
+          "shf_utility_ratio": 0.9920989621112252,
+          "shf_utility_ratio_stderr": 0.006384510493445412,
+          "total_evaluations": 78.0
         },
         "active_t_mosh": {
           "shf_utility_ratio": 1.0,
           "shf_utility_ratio_stderr": 0.0,
-          "total_evaluations": 38.0
+          "total_evaluations": 83.0
         },
         "pairwise": {
-          "shf_utility_ratio": 0.9555422274631924,
-          "shf_utility_ratio_stderr": 0.005749510228736153,
+          "shf_utility_ratio": 0.9555422274631923,
+          "shf_utility_ratio_stderr": 0.005749510228736233,
           "total_evaluations": 18.0
         },
         "uniform_random": {
-          "shf_utility_ratio": 0.9552788387525668,
-          "shf_utility_ratio_stderr": 0.022123649527050607,
-          "total_evaluations": 32.8
+          "shf_utility_ratio": 0.9304218187143924,
+          "shf_utility_ratio_stderr": 0.024254957293388422,
+          "total_evaluations": 33.0
         }
       }
     }
