@@ -1,0 +1,64 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "_slice": "test",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.9790289069023332,
+          "low_tail_utility_ratio": 1.0,
+          "total_evaluations": 78.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.9790289069023332,
+          "low_tail_utility_ratio": 1.0,
+          "total_evaluations": 83.0
+        },
+        "pairwise": {
+          "shf_utility_ratio": 0.947395251820729,
+          "shf_utility_ratio_stderr": 0.0031683323028169116,
+          "auc_utility_ratio": 0.9073336183810872,
+          "low_tail_utility_ratio": 0.9429949559723416,
+          "total_evaluations": 18.0
+        },
+        "uniform_random": {
+          "shf_utility_ratio": 0.9411078585977347,
+          "shf_utility_ratio_stderr": 0.024943528604774886,
+          "auc_utility_ratio": 0.9074840385501908,
+          "low_tail_utility_ratio": 0.8930502094793726,
+          "total_evaluations": 33.0
+        }
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "_slice": "test",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.8002978593503931,
+          "low_tail_utility_ratio": 1.0,
+          "total_evaluations": 78.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 0.9787572761123711,
+          "shf_utility_ratio_stderr": 0.021242723887628896,
+          "auc_utility_ratio": 0.8147854592013145,
+          "low_tail_utility_ratio": 0.9362718283371133,
+          "total_evaluations": 82.66666666666667
+        },
+        "uniform_random": {
+          "shf_utility_ratio": 0.37105483410842144,
+          "shf_utility_ratio_stderr": 0.07528687551548754,
+          "auc_utility_ratio": 0.3258273678684896,
+          "low_tail_utility_ratio": 0.23687095589587903,
+          "total_evaluations": 33.0
+        }
+      }
+    }
+  }
+}
