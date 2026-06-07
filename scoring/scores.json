@@ -7,28 +7,28 @@
           "shf_utility_ratio_stderr": 0.006384510493445412,
           "auc_utility_ratio": 0.9630196204048767,
           "low_tail_utility_ratio": 0.9934201325378105,
-          "total_evaluations": 78.0
+          "interaction_units": 10.0
         },
         "active_t_mosh": {
           "shf_utility_ratio": 1.0,
           "shf_utility_ratio_stderr": 0.0,
           "auc_utility_ratio": 0.9688979724769873,
           "low_tail_utility_ratio": 1.0,
-          "total_evaluations": 83.0
+          "interaction_units": 10.0
         },
         "pairwise": {
           "shf_utility_ratio": 0.9555422274631923,
           "shf_utility_ratio_stderr": 0.005749510228736233,
           "auc_utility_ratio": 0.9149676996408724,
           "low_tail_utility_ratio": 0.9456465978914211,
-          "total_evaluations": 18.0
+          "interaction_units": 5.0
         },
         "uniform_random": {
           "shf_utility_ratio": 0.9304218187143924,
           "shf_utility_ratio_stderr": 0.024254957293388422,
           "auc_utility_ratio": 0.8980129086573261,
           "low_tail_utility_ratio": 0.8930502094793726,
-          "total_evaluations": 33.0
+          "interaction_units": 5.0
         }
       }
     },
@@ -39,21 +39,21 @@
           "shf_utility_ratio_stderr": 0.012745634332577338,
           "auc_utility_ratio": 0.801102711094213,
           "low_tail_utility_ratio": 1.0,
-          "total_evaluations": 78.0
+          "interaction_units": 10.0
         },
         "active_t_mosh": {
           "shf_utility_ratio": 0.9872543656674226,
           "shf_utility_ratio_stderr": 0.012745634332577338,
           "auc_utility_ratio": 0.8231394999575677,
           "low_tail_utility_ratio": 1.0,
-          "total_evaluations": 82.8
+          "interaction_units": 10.0
         },
         "uniform_random": {
           "shf_utility_ratio": 0.36431435672030954,
           "shf_utility_ratio_stderr": 0.041610691030960205,
           "auc_utility_ratio": 0.3144201719978458,
           "low_tail_utility_ratio": 0.34238088405335615,
-          "total_evaluations": 33.0
+          "interaction_units": 5.0
         }
       }
     }

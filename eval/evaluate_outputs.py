@@ -44,6 +44,13 @@ def lower_quartile(values: list[float]) -> float:
     return float(ordered[index])
 
 
+def interaction_units(trial: dict) -> float:
+    history = trial.get("history") or []
+    if history:
+        return float(history[-1]["unit"])
+    return float(trial.get("interaction_units", 0.0))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="outputs/active_mosh_branin_currin.json")
@@ -81,7 +88,10 @@ def main() -> None:
                 if source_trials else s.get("auc_utility_ratio", 0.0)
             ),
             "low_tail_utility_ratio": lower_quartile(ratios) if ratios else s["shf_utility_ratio"],
-            "total_evaluations": s["total_evaluations"],
+            "interaction_units": (
+                sum(interaction_units(trial) for trial in source_trials) / len(source_trials)
+                if source_trials else s.get("interaction_units", budget_units)
+            ),
         }
 
     out = Path(args.scores)

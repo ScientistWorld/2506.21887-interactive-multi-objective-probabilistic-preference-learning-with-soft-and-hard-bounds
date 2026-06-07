@@ -1,3 +1,5 @@
-action: done
-milestone: core_claim_plus
-notes: "Final verification passed after removing an unverified Four Bar target and refreshing scored metrics from verified artifacts."
+action: submit
+gpus: 0
+test: false
+milestone: method_runs
+notes: "Regenerate Branin-Currin and DTLZ2 artifacts after fixing the interaction-unit budget so pairwise/random baselines receive the paper's full 10-unit budget."

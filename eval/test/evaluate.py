@@ -82,6 +82,13 @@ def history_ratio(trial: dict) -> float:
     return float(trial["final_ratio"])
 
 
+def interaction_units(trial: dict) -> float:
+    history = trial.get("history") or []
+    if history:
+        return float(history[-1]["unit"])
+    return float(trial.get("interaction_units", 0.0))
+
+
 def budgeted_auc(trial: dict, budget_units: float) -> float:
     history = sorted(trial.get("history") or [], key=lambda point: float(point["unit"]))
     if not history:
@@ -114,13 +121,13 @@ def lower_quartile(values: list[float]) -> float:
 def summarize(trials: list[dict], budget_units: float) -> dict[str, float]:
     ratios = [history_ratio(t) for t in trials]
     aucs = [budgeted_auc(t, budget_units) for t in trials]
-    evals = [float(t["total_evaluations"]) for t in trials]
+    units = [interaction_units(t) for t in trials]
     return {
         "shf_utility_ratio": float(fmean(ratios)),
         "shf_utility_ratio_stderr": stderr(ratios),
         "auc_utility_ratio": float(fmean(aucs)),
         "low_tail_utility_ratio": lower_quartile(ratios),
-        "total_evaluations": float(fmean(evals)),
+        "interaction_units": float(fmean(units)),
     }
 
 

@@ -1,8 +1,14 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-06-07 00:45] - method_runs
+- Audit found that the previous scored artifacts compared Active-MoSH at 10 interaction units against one-unit baselines after only 5 interaction units.
+- Patched the method runner to allocate the full 10 interaction-unit budget to pairwise and random feedback baselines.
+- Replaced the reproduction-specific `total_evaluations` reference constraint with the paper-aligned `interaction_units` metric.
+- Submitted a CPU reproduction job to regenerate fair-budget Branin-Currin and DTLZ2 scores before reclaiming `core_claim` or `core_claim_plus`.
 
 ### [2026-06-07 00:30] - core_claim_plus
 - Final verification found no completed job or score artifact for the attempted Four Bar Truss expansion.
@@ -24,4 +30,4 @@
 - The DTLZ2 experiment preserves the total-evaluations constraint in `scoring/scores.json`, so the added setting supports the same interaction-efficiency claim beyond the minimum benchmark. The paper's information-gain pairwise DTLZ2 baseline is retained in `reference.json` but is not scored because this reproduction does not implement that baseline.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Pending fair-budget verification job; no stop condition yet.

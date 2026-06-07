@@ -297,7 +297,11 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
     weights = np.ones(cfg.lambda_particles) / cfg.lambda_particles
     history = [{"unit": 0, "ratio": utility_ratio(Y, all_seen, lambda_star, alpha_h_star, alpha_s_star)}]
 
-    for m in range(1, cfg.interactions + 1):
+    unit_cost = 2 if variant in {"active_mosh", "active_t_mosh"} else 1
+    unit_budget = cfg.interactions * 2
+    rounds = int(np.ceil(unit_budget / unit_cost))
+
+    for m in range(1, rounds + 1):
         if variant == "random":
             available = np.setdiff1d(np.arange(len(X)), np.fromiter(observed, dtype=int), assume_unique=False)
             if len(available) < cfg.query_size:
@@ -345,7 +349,7 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
                     observed.add(adj)
                     all_seen.append(adj)
 
-        units = 2 * m if variant in {"active_mosh", "active_t_mosh"} else m
+        units = min(unit_budget, unit_cost * m)
         history.append({"unit": units, "ratio": utility_ratio(Y, all_seen, lambda_star, alpha_h_star, alpha_s_star)})
 
     return {
@@ -355,6 +359,7 @@ def run_trial(seed: int, cfg: Config, variant: str) -> dict:
         "auc": float(np.trapz([p["ratio"] for p in history], [p["unit"] for p in history])),
         "best_possible_ratio": 1.0,
         "total_evaluations": len(observed),
+        "interaction_units": float(history[-1]["unit"]),
         "history": history,
     }
 
@@ -363,12 +368,14 @@ def summarize(trials: list[dict]) -> dict:
     ratios = np.asarray([t["final_ratio"] for t in trials], dtype=float)
     aucs = np.asarray([t["auc"] for t in trials], dtype=float)
     evals = np.asarray([t["total_evaluations"] for t in trials], dtype=float)
+    units = np.asarray([t["interaction_units"] for t in trials], dtype=float)
     return {
         "shf_utility_ratio": float(np.mean(ratios)),
         "shf_utility_ratio_stderr": float(np.std(ratios, ddof=1) / np.sqrt(len(ratios))) if len(ratios) > 1 else 0.0,
         "auc_utility_ratio": float(np.mean(aucs)),
         "low_tail_utility_ratio": float(np.quantile(ratios, 0.25)),
         "total_evaluations": float(np.mean(evals)),
+        "interaction_units": float(np.mean(units)),
     }
 
 

@@ -4,9 +4,10 @@
 
 - Active-MoSH method code runs end-to-end on the Branin-Currin and DTLZ2 synthetic benchmarks at reduced scale.
 - The evaluator reads method artifacts from `outputs/` and writes `scoring/scores.json` without importing from `method/`.
-- The submitted CPU reproduction job separates Active-T-MoSH, Active-MoSH, pairwise, and random baselines in the expected direction.
+- The method implementation separates Active-T-MoSH, Active-MoSH, pairwise, and random feedback variants in the output artifact.
 - `python validate.py --compare` passes on the packaged environment.
 - After audit, fixed dense-candidate evaluation accounting, sparse query score normalization, random baseline duplicate sampling, script output-path handling, executable script bits, and dependency pinning. Job `626e0a4e-fcd` verified the corrected Branin-Currin scores, and job `f7b0de83-971` verified the DTLZ2 expansion.
+- A 2026-06-07 audit found a protocol issue in those artifacts: one-unit baselines were only run for 5 interaction units while the paper comparison uses 10. The runner and scorers now use `interaction_units` as the paper-aligned constraint, and a new CPU job is pending to regenerate fair-budget scores.
 
 ## Results
 
@@ -31,8 +32,9 @@
 
 ## Remaining
 
-- Higher milestones require additional paper settings such as the clinical brachytherapy simulator, ablations, or the user study protocol.
-- The current environment is complete for a reusable gym target covering Branin-Currin and DTLZ2 interaction efficiency with proposed and baseline methods.
+- Regenerate Branin-Currin and DTLZ2 artifacts with the full 10 interaction-unit budget for pairwise and random baselines.
+- If the regenerated proposed methods still outperform the fair-budget baselines, restore `core_claim_plus`.
+- Higher milestones require additional paper settings such as full/partial ranking baselines, Four Bar Truss, the clinical brachytherapy simulator, ablations, or the user study protocol.
 
 ## Issues
 
@@ -43,6 +45,7 @@
 - Fixed the pairwise baseline after job `e0722537-ee7` so it now presents two pairwise candidates per interaction instead of using Active-MoSH dense/sparse query generation.
 - Job `eb90b42a-c28` stdout/stderr contained only scheduler metadata, but `result.json` reported exit code 0 and `scoring/scores.json` contains the completed experiment metrics.
 - The previous `total_evaluations` field undercounted Active-MoSH dense samples because it only counted displayed points. This has been fixed to count all objective evaluations tracked in `observed`; jobs `626e0a4e-fcd` and `f7b0de83-971` regenerated scores with corrected accounting.
+- The previous comparison still used a single `interactions=5` loop count for all feedback types, which meant pairwise and random baselines consumed only 5 paper interaction units while Active-MoSH consumed 10. This has been patched, but the corrected protocol is pending a submitted job.
 - Job `7494ef0b-aec` failed before writing scores because pinned NumPy 1.26 does not provide `np.trapezoid`. Fixed by using the compatible `np.trapz`.
 - DTLZ2 reference values are visually approximated from Figure 4, matching the existing Figure 3 approximation approach.
 - A pending Four Bar Truss expansion was removed during final verification because no completed job or score artifact verified it.

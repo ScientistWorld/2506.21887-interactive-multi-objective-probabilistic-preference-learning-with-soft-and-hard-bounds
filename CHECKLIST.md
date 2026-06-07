@@ -35,8 +35,8 @@
 
 ## Milestones
 - [x] `method_runs` - executes end-to-end without errors
-- [x] `core_claim` - minimum experiment supports central claim
-- [x] `core_claim_plus` - additional settings
+- [ ] `core_claim` - minimum experiment supports central claim under corrected 10 interaction-unit accounting
+- [ ] `core_claim_plus` - additional settings under corrected 10 interaction-unit accounting
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`
