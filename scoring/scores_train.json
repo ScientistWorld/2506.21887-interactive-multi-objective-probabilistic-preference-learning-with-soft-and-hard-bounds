@@ -21,16 +21,16 @@
         "pairwise": {
           "shf_utility_ratio": 0.967762690926887,
           "shf_utility_ratio_stderr": 0.007180121483260027,
-          "auc_utility_ratio": 0.9264188215305502,
+          "auc_utility_ratio": 0.92641882153055,
           "low_tail_utility_ratio": 0.9605825694436271,
-          "interaction_units": 5.0
+          "interaction_units": 10.0
         },
         "uniform_random": {
-          "shf_utility_ratio": 0.9143927588893788,
-          "shf_utility_ratio_stderr": 0.059902193146936226,
-          "auc_utility_ratio": 0.8838062138180287,
+          "shf_utility_ratio": 0.9220879262651782,
+          "shf_utility_ratio_stderr": 0.06759736052273574,
+          "auc_utility_ratio": 0.8872690391371385,
           "low_tail_utility_ratio": 0.8544905657424425,
-          "interaction_units": 5.0
+          "interaction_units": 10.0
         }
       }
     },
@@ -52,11 +52,11 @@
           "interaction_units": 10.0
         },
         "uniform_random": {
-          "shf_utility_ratio": 0.35420364063814175,
-          "shf_utility_ratio_stderr": 0.011822756584785599,
-          "auc_utility_ratio": 0.29730937819187997,
-          "low_tail_utility_ratio": 0.34238088405335615,
-          "interaction_units": 5.0
+          "shf_utility_ratio": 0.6830131986114637,
+          "shf_utility_ratio_stderr": 0.3169868013885363,
+          "auc_utility_ratio": 0.4452736792798749,
+          "low_tail_utility_ratio": 0.36602639722292735,
+          "interaction_units": 10.0
         }
       }
     }
