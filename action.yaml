@@ -1,6 +1,2 @@
-# Split evaluation is complete.
 action: done
-gpus: 0
-test: false
-milestone: core_claim_plus
-notes: "Hash-based held-out seed split; 35 train metrics and 35 test metrics populated from real CPU job. Train/test primary metrics are comparable with no byte-identical collapse; final utility saturates for a few proposed-method slices, but AUC, low-tail, and evaluation-count constraints preserve separation."
+notes: "Packaging audit passed: no external downloads are required; benchmarks are analytic and no shared paths are referenced."
