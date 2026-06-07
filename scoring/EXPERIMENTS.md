@@ -5,3 +5,6 @@ Tests whether a system can guide a simulated decision-maker toward a high-utilit
 
 ## dtlz2_interaction_efficiency
 Tests the same limited-interaction decision-support problem on a three-objective synthetic tradeoff surface. This setting checks whether performance carries beyond two objectives while retaining the same evaluation-budget accounting.
+
+## four_bar_truss_interaction_efficiency
+Tests the limited-interaction decision-support problem on a public engineering-design tradeoff surface. This setting checks whether performance carries from analytic synthetic functions to a structural design problem while preserving the same evaluation-budget accounting.

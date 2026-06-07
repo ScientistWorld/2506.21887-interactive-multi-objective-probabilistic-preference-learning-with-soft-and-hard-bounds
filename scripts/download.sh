@@ -17,4 +17,4 @@ set -e
 cd /home/user
 
 mkdir -p data/downloads
-echo "No external downloads are required; the Branin-Currin benchmark is generated analytically."
+echo "No external downloads are required; all current benchmarks are generated analytically."

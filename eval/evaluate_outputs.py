@@ -33,9 +33,15 @@ def main() -> None:
             continue
         s = summaries[source]
         results[target] = {
-            "shf_utility_ratio": s["shf_utility_ratio"],
-            "shf_utility_ratio_stderr": s["shf_utility_ratio_stderr"],
-            "total_evaluations": s["total_evaluations"],
+            key: s[key]
+            for key in (
+                "shf_utility_ratio",
+                "shf_utility_ratio_stderr",
+                "auc_utility_ratio",
+                "low_tail_utility_ratio",
+                "total_evaluations",
+            )
+            if key in s
         }
 
     out = Path(args.scores)

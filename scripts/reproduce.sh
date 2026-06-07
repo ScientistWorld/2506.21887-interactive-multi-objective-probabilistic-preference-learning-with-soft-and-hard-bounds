@@ -37,3 +37,11 @@ bash scripts/method.sh \
   --grid-size "${DTLZ2_GRID_SIZE:-10}" \
   --interactions "${DTLZ2_INTERACTIONS:-5}" \
   --dense-steps "${DTLZ2_DENSE_STEPS:-14}"
+
+bash scripts/method.sh \
+  --benchmark four_bar_truss \
+  --output outputs/active_mosh_four_bar_truss.json \
+  --seeds "${FOUR_BAR_SEEDS:-5}" \
+  --grid-size "${FOUR_BAR_GRID_SIZE:-6}" \
+  --interactions "${FOUR_BAR_INTERACTIONS:-5}" \
+  --dense-steps "${FOUR_BAR_DENSE_STEPS:-14}"

@@ -3,6 +3,7 @@
 ## What Works
 
 - Active-MoSH method code runs end-to-end on the Branin-Currin and DTLZ2 synthetic benchmarks at reduced scale.
+- Four Bar Truss support has been added from the public RE-21 engineering benchmark definition and is pending container-job verification.
 - The evaluator reads method artifacts from `outputs/` and writes `scoring/scores.json` without importing from `method/`.
 - The submitted CPU reproduction job separates Active-T-MoSH, Active-MoSH, pairwise, and random baselines in the expected direction.
 - `python validate.py --compare` passes on the packaged environment.
@@ -31,7 +32,8 @@
 
 ## Remaining
 
-- Higher milestones require additional paper settings such as Four Bar Truss, the clinical brachytherapy simulator, ablations, or the user study protocol.
+- Run the submitted CPU job to verify Four Bar Truss scores and decide whether the result supports `secondary_claims`.
+- Higher milestones require additional paper settings such as the clinical brachytherapy simulator, ablations, or the user study protocol.
 - The current environment is complete for a reusable gym target covering Branin-Currin and DTLZ2 interaction efficiency with proposed and baseline methods.
 
 ## Issues
@@ -45,9 +47,11 @@
 - The previous `total_evaluations` field undercounted Active-MoSH dense samples because it only counted displayed points. This has been fixed to count all objective evaluations tracked in `observed`; jobs `626e0a4e-fcd` and `f7b0de83-971` regenerated scores with corrected accounting.
 - Job `7494ef0b-aec` failed before writing scores because pinned NumPy 1.26 does not provide `np.trapezoid`. Fixed by using the compatible `np.trapz`.
 - DTLZ2 reference values are visually approximated from Figure 4, matching the existing Figure 3 approximation approach.
+- Four Bar Truss reference values are visually approximated from the middle panel of Figure 3 because the paper does not report the values in a table.
 - The paper's DTLZ2 pairwise baseline uses information-gain active querying. This reproduction's lightweight two-candidate baseline is not that method, so `eval/evaluate_outputs.py` intentionally omits the DTLZ2 pairwise artifact from `scoring/scores.json` rather than labeling it as a reproduced paper baseline.
 
 ## Deviations from Paper
 
 - The reproduction uses finite candidate grids for Branin-Currin and DTLZ2 instead of BoTorch continuous acquisition optimization. This scales the search resource while preserving the paper's GP-UCB random scalarization, posterior sampling, SHF utility, feedback interpretation, and sparse selection procedure.
-- The verified completed experiments cover Branin-Currin and DTLZ2. Four Bar Truss, brachytherapy, ablations, and the user study remain for later expansion.
+- The reproduction uses a finite candidate grid for Four Bar Truss rather than continuous optimization, for the same resource-scaling reason.
+- The verified completed experiments cover Branin-Currin and DTLZ2. Four Bar Truss is pending verification; brachytherapy, ablations, and the user study remain for later expansion.

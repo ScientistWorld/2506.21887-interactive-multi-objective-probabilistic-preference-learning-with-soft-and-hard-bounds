@@ -63,6 +63,31 @@ def dtlz2(X: np.ndarray, objectives: int = 3) -> np.ndarray:
     return np.column_stack([_normalize(Y[:, j]) for j in range(Y.shape[1])])
 
 
+def four_bar_truss(X_unit: np.ndarray) -> np.ndarray:
+    """Normalized RE-21 four-bar truss objectives, both converted to maximize.
+
+    The original engineering benchmark minimizes structural volume and joint
+    displacement over four design variables. Active-MoSH assumes maximization,
+    so both objectives are normalized on the supplied candidate set and
+    inverted.
+    """
+    force = 10.0
+    elastic_modulus = 2.0e5
+    length = 200.0
+    stress = 10.0
+    a = force / stress
+    lows = np.array([a, np.sqrt(2.0) * a, np.sqrt(2.0) * a, a])
+    highs = np.array([3.0 * a, 3.0 * a, 3.0 * a, 3.0 * a])
+    X = lows + X_unit * (highs - lows)
+    x1, x2, x3, x4 = X.T
+
+    volume = length * (2.0 * x1 + np.sqrt(2.0) * x2 + np.sqrt(x3) + x4)
+    displacement = (force * length / elastic_modulus) * (
+        2.0 / x1 + 2.0 * np.sqrt(2.0) / x2 - 2.0 * np.sqrt(2.0) / x3 + 2.0 / x4
+    )
+    return np.column_stack([1.0 - _normalize(volume), 1.0 - _normalize(displacement)])
+
+
 def _normalize(values: np.ndarray) -> np.ndarray:
     low = np.min(values)
     high = np.max(values)
