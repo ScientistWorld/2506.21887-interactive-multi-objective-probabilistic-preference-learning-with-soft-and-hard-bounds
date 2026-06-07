@@ -32,4 +32,4 @@
 - Added a DTLZ2 expansion target, pending a new job before any `core_claim_plus` claim.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus` after fair-budget verification job `b8c513be-c60`.
+- Completed at milestone `core_claim_plus`.
