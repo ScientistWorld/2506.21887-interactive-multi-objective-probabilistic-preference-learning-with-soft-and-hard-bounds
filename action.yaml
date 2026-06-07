@@ -1,2 +1,5 @@
-action: done
-notes: "Packaging audit passed: no external downloads are required; benchmarks are analytic and no shared paths are referenced."
+action: submit
+gpus: 0
+test: true
+milestone: core_claim_plus
+notes: "CPU container job to verify the new Four Bar Truss benchmark expansion and regenerate full, train, and test scores."
