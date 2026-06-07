@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -16,6 +17,8 @@ from statistics import fmean, stdev
 
 
 SLICE = "train"
+TRAIN_FRACTION = 0.4
+TRAIN_SPLIT_SALT = "active-mosh-visible-train-v2"
 NAME_MAP = {
     "active_mosh": "active_mosh",
     "active_t_mosh": "active_t_mosh",
@@ -29,11 +32,24 @@ def discover_inputs(pattern: str) -> list[Path]:
     return [p for p in paths if p.is_file()]
 
 
-def split_trials(trials: list[dict]) -> list[dict]:
-    ordered = sorted(trials, key=lambda t: (t.get("seed", 0), t.get("variant", "")))
-    selected = [trial for idx, trial in enumerate(ordered) if idx % 2 == 0]
-    if not selected and ordered:
-        selected = [ordered[0]]
+def trial_key(experiment: str, source: str, trial: dict) -> str:
+    seed = trial.get("seed", "")
+    variant = trial.get("variant", source)
+    return f"{experiment}|{source}|{variant}|{seed}"
+
+
+def split_rank(experiment: str, source: str, trial: dict, salt: str) -> str:
+    payload = f"{salt}|{trial_key(experiment, source, trial)}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def split_trials(experiment: str, source: str, trials: list[dict]) -> list[dict]:
+    ordered = sorted(
+        trials,
+        key=lambda trial: split_rank(experiment, source, trial, TRAIN_SPLIT_SALT),
+    )
+    keep = max(1, int(math.ceil(len(ordered) * TRAIN_FRACTION))) if ordered else 0
+    selected = ordered[:keep]
     return selected
 
 
@@ -43,14 +59,51 @@ def stderr(values: list[float]) -> float:
     return float(stdev(values) / math.sqrt(len(values)))
 
 
-def summarize(trials: list[dict]) -> dict[str, float]:
-    ratios = [float(t["final_ratio"]) for t in trials]
-    aucs = [float(t["auc"]) for t in trials]
+def history_ratio(trial: dict) -> float:
+    history = trial.get("history") or []
+    if history:
+        return float(history[-1]["ratio"])
+    return float(trial["final_ratio"])
+
+
+def budgeted_auc(trial: dict, budget_units: float) -> float:
+    history = sorted(trial.get("history") or [], key=lambda point: float(point["unit"]))
+    if not history:
+        return float(trial["auc"]) / max(budget_units, 1e-9)
+
+    units = [float(point["unit"]) for point in history]
+    ratios = [float(point["ratio"]) for point in history]
+    if units[0] > 0.0:
+        units.insert(0, 0.0)
+        ratios.insert(0, ratios[0])
+    if units[-1] < budget_units:
+        units.append(budget_units)
+        ratios.append(ratios[-1])
+
+    area = 0.0
+    for left, right, y_left, y_right in zip(units, units[1:], ratios, ratios[1:]):
+        clipped_left = max(0.0, min(budget_units, left))
+        clipped_right = max(0.0, min(budget_units, right))
+        if clipped_right <= clipped_left:
+            continue
+        area += (clipped_right - clipped_left) * (y_left + y_right) / 2.0
+    return float(area / max(budget_units, 1e-9))
+
+
+def lower_quartile(values: list[float]) -> float:
+    ordered = sorted(values)
+    return float(ordered[max(0, math.floor((len(ordered) - 1) * 0.25))])
+
+
+def summarize(trials: list[dict], budget_units: float) -> dict[str, float]:
+    ratios = [history_ratio(t) for t in trials]
+    aucs = [budgeted_auc(t, budget_units) for t in trials]
     evals = [float(t["total_evaluations"]) for t in trials]
     return {
         "shf_utility_ratio": float(fmean(ratios)),
         "shf_utility_ratio_stderr": stderr(ratios),
         "auc_utility_ratio": float(fmean(aucs)),
+        "low_tail_utility_ratio": lower_quartile(ratios),
         "total_evaluations": float(fmean(evals)),
     }
 
@@ -58,6 +111,7 @@ def summarize(trials: list[dict]) -> dict[str, float]:
 def score_artifact(path: Path) -> tuple[str, dict[str, dict[str, float]]]:
     artifact = json.loads(path.read_text())
     experiment = artifact["experiment"]
+    budget_units = float(artifact.get("config", {}).get("interactions", 5)) * 2.0
     trials_by_source = artifact.get("trials", {})
     results: dict[str, dict[str, float]] = {}
 
@@ -65,10 +119,10 @@ def score_artifact(path: Path) -> tuple[str, dict[str, dict[str, float]]]:
         target = NAME_MAP.get(source, source)
         if experiment == "dtlz2_interaction_efficiency" and source == "pairwise":
             continue
-        selected = split_trials(trials_by_source[source])
+        selected = split_trials(experiment, source, trials_by_source[source])
         if not selected:
             continue
-        results[target] = summarize(selected)
+        results[target] = summarize(selected, budget_units)
 
     return experiment, results
 

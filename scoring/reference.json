@@ -5,14 +5,31 @@
       "weight": 0.6,
       "primary_metric": "shf_utility_ratio",
       "metrics": {
-        "shf_utility_ratio": {"higher_is_better": true, "coefficient": 1.0},
-        "shf_utility_ratio_stderr": {"higher_is_better": false, "coefficient": -0.1},
+        "shf_utility_ratio": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean final soft-hard utility ratio after the fixed interaction budget."
+        },
+        "shf_utility_ratio_stderr": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Uncertainty of the final utility ratio across scored trials."
+        },
         "auc_utility_ratio": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Area under the utility-ratio curve across interaction units, rewarding methods that reach good tradeoffs early rather than only at the final step."
+          "coefficient": 0.35,
+          "description": "Budget-normalized area under the utility-ratio curve, rewarding methods that reach good tradeoffs early rather than only at the final step."
         },
-        "total_evaluations": {"higher_is_better": false, "coefficient": -0.2}
+        "low_tail_utility_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Lower-quartile final utility ratio across trials, catching methods that improve the mean by failing badly on hard seeds."
+        },
+        "total_evaluations": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean number of objective evaluations consumed, preserving the paper's interaction-efficiency constraint."
+        }
       },
       "results": {
         "active_mosh": {"type": "proposed", "shf_utility_ratio": 0.90, "shf_utility_ratio_stderr": 0.04, "total_evaluations": 78.0},
@@ -26,14 +43,31 @@
       "weight": 0.4,
       "primary_metric": "shf_utility_ratio",
       "metrics": {
-        "shf_utility_ratio": {"higher_is_better": true, "coefficient": 1.0},
-        "shf_utility_ratio_stderr": {"higher_is_better": false, "coefficient": -0.1},
+        "shf_utility_ratio": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean final soft-hard utility ratio after the fixed interaction budget."
+        },
+        "shf_utility_ratio_stderr": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Uncertainty of the final utility ratio across scored trials."
+        },
         "auc_utility_ratio": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Area under the utility-ratio curve across interaction units, rewarding methods that reach good tradeoffs early rather than only at the final step."
+          "coefficient": 0.35,
+          "description": "Budget-normalized area under the utility-ratio curve, rewarding methods that reach good tradeoffs early rather than only at the final step."
         },
-        "total_evaluations": {"higher_is_better": false, "coefficient": -0.2}
+        "low_tail_utility_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Lower-quartile final utility ratio across trials, catching methods that improve the mean by failing badly on hard seeds."
+        },
+        "total_evaluations": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean number of objective evaluations consumed, preserving the paper's interaction-efficiency constraint."
+        }
       },
       "results": {
         "active_mosh": {"type": "proposed", "shf_utility_ratio": 0.98, "shf_utility_ratio_stderr": 0.01, "total_evaluations": 78.0},
