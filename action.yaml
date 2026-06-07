@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "CPU container job to verify the new Four Bar Truss benchmark expansion and regenerate full, train, and test scores."
+notes: "Final verification passed after removing an unverified Four Bar target and refreshing scored metrics from verified artifacts."

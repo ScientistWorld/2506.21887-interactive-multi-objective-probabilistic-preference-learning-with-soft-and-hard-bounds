@@ -4,10 +4,14 @@
 
 ## Progress Log
 
+### [2026-06-07 00:30] - core_claim_plus
+- Final verification found no completed job or score artifact for the attempted Four Bar Truss expansion.
+- Removed the unverified Four Bar Truss target from scoring, documentation, and `scripts/reproduce.sh` so every active target corresponds to completed scores.
+- Retained `core_claim_plus` based on the verified Branin-Currin and DTLZ2 experiments.
+
 ### [2026-06-07 00:15] - core_claim_plus
-- Added the public Four Bar Truss engineering benchmark as a pending expansion, using the RE-21 objective definition and the existing Active-MoSH pipeline.
-- Updated `reference.json`, target docs, and `scripts/reproduce.sh` to include the new experiment.
-- Not claiming `secondary_claims` until the submitted container job verifies the Four Bar Truss artifact and scores.
+- Attempted to add the public Four Bar Truss engineering benchmark as a pending expansion.
+- This expansion was not verified by a completed job and is not part of the final scored gym.
 
 ### [2026-06-06 23:39] - core_claim
 - Job `626e0a4e-fcd` completed successfully and regenerated `scoring/scores.json` with corrected evaluation accounting.

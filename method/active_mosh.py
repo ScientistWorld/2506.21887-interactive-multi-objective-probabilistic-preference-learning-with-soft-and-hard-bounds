@@ -20,7 +20,7 @@ from scipy.special import logsumexp, ndtr
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import ConstantKernel, Matern, WhiteKernel
 
-from data.benchmarks import branin_currin, dtlz2, four_bar_truss, make_grid
+from data.benchmarks import branin_currin, dtlz2, make_grid
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -89,9 +89,6 @@ def load_benchmark(name: str, grid_size: int) -> tuple[np.ndarray, np.ndarray, s
     if name == "dtlz2":
         X = make_grid(grid_size, dims=3)
         return X, dtlz2(X), "dtlz2_interaction_efficiency"
-    if name == "four_bar_truss":
-        X = make_grid(grid_size, dims=4)
-        return X, four_bar_truss(X), "four_bar_truss_interaction_efficiency"
     raise ValueError(f"Unknown benchmark: {name}")
 
 
@@ -383,7 +380,7 @@ def main() -> None:
     parser.add_argument("--interactions", type=int, default=Config.interactions)
     parser.add_argument("--dense-steps", type=int, default=Config.dense_steps)
     parser.add_argument("--query-size", type=int, default=Config.query_size)
-    parser.add_argument("--benchmark", choices=["branin_currin", "dtlz2", "four_bar_truss"], default=Config.benchmark)
+    parser.add_argument("--benchmark", choices=["branin_currin", "dtlz2"], default=Config.benchmark)
     args = parser.parse_args()
     cfg = Config(output=args.output, seeds=args.seeds, grid_size=args.grid_size, interactions=args.interactions, dense_steps=args.dense_steps, query_size=args.query_size, benchmark=args.benchmark)
     variants = ["active_mosh", "active_t_mosh", "pairwise", "random"]
