@@ -12,7 +12,7 @@
         "active_t_mosh": {
           "shf_utility_ratio": 1.0,
           "shf_utility_ratio_stderr": 0.0,
-          "auc_utility_ratio": 0.9688979724769874,
+          "auc_utility_ratio": 0.9688979724769873,
           "low_tail_utility_ratio": 1.0,
           "interaction_units": 10.0
         },
@@ -37,7 +37,7 @@
         "active_mosh": {
           "shf_utility_ratio": 0.9872543656674226,
           "shf_utility_ratio_stderr": 0.012745634332577338,
-          "auc_utility_ratio": 0.8011027110942133,
+          "auc_utility_ratio": 0.801102711094213,
           "low_tail_utility_ratio": 1.0,
           "interaction_units": 10.0
         },

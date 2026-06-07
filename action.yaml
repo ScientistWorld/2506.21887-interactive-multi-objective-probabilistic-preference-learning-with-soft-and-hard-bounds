@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: false
-milestone: method_runs
-notes: "Regenerate Branin-Currin and DTLZ2 artifacts after fixing the interaction-unit budget so pairwise/random baselines receive the paper's full 10-unit budget."
+action: done
+milestone: core_claim_plus
+notes: "Verified fair-budget Branin-Currin and DTLZ2 scores after job b8c513be-c60; workspace is ready for gym use."

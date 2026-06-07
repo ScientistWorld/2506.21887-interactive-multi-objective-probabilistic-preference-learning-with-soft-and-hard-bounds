@@ -15,8 +15,8 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   ./evaluate.sh                            # evaluate all outputs/*.json artifacts
+#   ./evaluate.sh outputs/custom_run.json    # evaluate a specific artifact
 #
 # Called from run.sh after training, or independently.
 
@@ -27,5 +27,19 @@ cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 mkdir -p scoring
 
-INPUT_PATH="${1:-outputs/active_mosh_branin_currin.json}"
-python eval/evaluate_outputs.py --input "$INPUT_PATH" --scores scoring/scores.json
+if [[ $# -eq 0 ]]; then
+    rm -f scoring/scores.json
+    shopt -s nullglob
+    artifacts=(outputs/*.json)
+    if [[ ${#artifacts[@]} -eq 0 ]]; then
+        echo "No output artifacts found under outputs/*.json" >&2
+        exit 1
+    fi
+    for input_path in "${artifacts[@]}"; do
+        python eval/evaluate_outputs.py --input "$input_path" --scores scoring/scores.json
+    done
+else
+    for input_path in "$@"; do
+        python eval/evaluate_outputs.py --input "$input_path" --scores scoring/scores.json
+    done
+fi

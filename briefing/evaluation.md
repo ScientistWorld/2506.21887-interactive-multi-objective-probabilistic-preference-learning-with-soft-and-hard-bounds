@@ -4,7 +4,7 @@
 
 The primary metric is SHF Utility Ratio: the best hidden-preference utility among all candidates observed so far divided by the hidden-preference utility of the best candidate in the full benchmark candidate set. Higher is better, with 1.0 meaning the observed set contains the hidden ideal candidate.
 
-The evaluator also records the standard error across random seeds and the total number of objective evaluations. Total evaluations is a constraint metric: methods should not improve only by evaluating many more candidates.
+The evaluator also records the standard error across random seeds and the number of paper-defined interaction units consumed. Interaction units are a constraint metric: methods should not improve only by consuming more user-feedback budget.
 
 ## Baselines and Targets
 

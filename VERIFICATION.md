@@ -1,22 +1,29 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace started at `core_claim_plus`. The verified results for Branin-Currin and DTLZ2 justify that milestone: the method artifacts exist, `scores.json` reports the proposed methods above the available baselines on the primary SHF Utility Ratio, and `python validate.py --compare` passes.
+
+The workspace started from a claimed `core_claim_plus`, but the audit found that an earlier score artifact had compared two-unit feedback rounds against one-unit baselines after only half the paper-defined interaction budget. That issue was fixed before job `b8c513be-c60`, and the completed job regenerated Branin-Currin and DTLZ2 scores with every scored method consuming 10 interaction units.
 
 ## Issues Found
-- **Minor:** A pending Four Bar Truss expansion had been added to `reference.json`, target docs, and `scripts/reproduce.sh`, but no completed job or score artifact verified it. This created a phantom target not present in `scores.json`.
-- **Minor:** `eval/evaluate_outputs.py` could propagate raw, unnormalized AUC values from old method summaries and did not compute `low_tail_utility_ratio`, even though both metrics have nonzero coefficients in `reference.json`.
+
+- **Critical:** Earlier reproduced scores used inconsistent interaction-unit accounting: pairwise and random baselines consumed only 5 one-unit interactions while Active-MoSH variants consumed the intended 10 interaction units.
+- **Minor:** `briefing/evaluation.md` still described total objective evaluations as the constraint metric after scoring had moved to `interaction_units`.
+- **Minor:** A pending Four Bar Truss expansion had been added previously, but no completed job or score artifact verified it. It was removed before this final verification so every active target corresponds to scored artifacts.
+- **Known limitation:** The verified gym covers scaled finite-grid Branin-Currin and DTLZ2 experiments. Full/partial ranking baselines, Four Bar Truss, clinical brachytherapy, ablations, and the user study remain unreproduced.
 
 ## Fixes Applied
-- Removed the unverified Four Bar Truss target from active scoring docs and the reproduction script, leaving the final gym aligned with the completed Branin-Currin and DTLZ2 experiments.
-- Updated `eval/evaluate_outputs.py` to compute budget-normalized AUC and lower-quartile final utility directly from artifact trial histories, matching the train/test evaluators.
-- Regenerated `scoring/scores.json` from the existing verified artifacts so every nonzero scoring metric has reproduced values.
-- Confirmed standalone `scripts/evaluate.sh`, train/test method-key alignment, no `shared/` references in committed code paths, and eval/method import separation.
+
+- Patched the method runner and scorers so all variants are scored under the same 10 interaction-unit budget.
+- Replaced the scored constraint metric with `interaction_units` in `reference.json`, `scores.json`, train/test scores, and scoring docs.
+- Regenerated the main and train/test score files through CPU job `b8c513be-c60`.
+- Updated method-agnostic evaluation wording and refreshed `MILESTONES.md`, `PROGRESS.md`, and `CHECKLIST.md` to reflect the completed fair-budget job.
+- Confirmed standalone evaluation, train/test method-key alignment, no committed `shared/` dependencies, and eval/method import separation.
 
 ## Final Judgment
-The workspace is ready to serve as a research gym for the verified scope. From-scratch agents can use the method-agnostic problem, data, and eval files without seeing the paper method, and improve-mode agents have a working Active-MoSH implementation and reproduced baseline scores.
+
+The workspace is ready to serve as a research gym for the verified scope. From-scratch agents can use the method-agnostic problem, data, and eval files without seeing the paper method, and improve-mode agents have a working Active-MoSH implementation plus fair-budget reproduced scores.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
 - Confidence: medium
-- Key limitation: Verified experiments are scaled finite-grid Branin-Currin and DTLZ2 only; Four Bar Truss, brachytherapy, ablations, and the user study remain unreproduced.
+- Key limitation: Synthetic finite-grid Branin-Currin and DTLZ2 only.
