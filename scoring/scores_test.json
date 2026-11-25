@@ -1,6 +1,5 @@
 {
   "_slice": "test",
-  "_instances_per_experiment": 8,
   "experiments": {
     "branin_currin_interaction_efficiency": {
       "_slice": "test",
@@ -12,28 +11,28 @@
       },
       "results": {
         "active_mosh": {
-          "shf_utility_ratio": 0.9959585820753218,
-          "shf_utility_ratio_stderr": 0.002645729317962939,
-          "auc_utility_ratio": 0.8948486197929673,
-          "low_tail_utility_ratio": 0.9838343283012873
+          "shf_utility_ratio": 0.9774931955374399,
+          "shf_utility_ratio_stderr": 0.002671527470949597,
+          "auc_utility_ratio": 0.8468435069482882,
+          "low_tail_utility_ratio": 0.9093576323539685
         },
         "active_t_mosh": {
-          "shf_utility_ratio": 0.999977474552816,
-          "shf_utility_ratio_stderr": 2.2525447183951997e-05,
-          "auc_utility_ratio": 0.8977422594982347,
-          "low_tail_utility_ratio": 0.9999098982112642
+          "shf_utility_ratio": 0.9870197214147653,
+          "shf_utility_ratio_stderr": 0.001381177687846511,
+          "auc_utility_ratio": 0.8770911202913865,
+          "low_tail_utility_ratio": 0.9490078989722732
         },
         "pairwise": {
-          "shf_utility_ratio": 0.3372337608109252,
-          "shf_utility_ratio_stderr": 0.11795332492419239,
-          "auc_utility_ratio": 0.2786321301224339,
-          "low_tail_utility_ratio": 0.0
+          "shf_utility_ratio": 0.9491871400850949,
+          "shf_utility_ratio_stderr": 0.003623282275702954,
+          "auc_utility_ratio": 0.8314530464527743,
+          "low_tail_utility_ratio": 0.8471892348973287
         },
         "uniform_random": {
-          "shf_utility_ratio": 0.869161777813581,
-          "shf_utility_ratio_stderr": 0.04355710320965163,
-          "auc_utility_ratio": 0.8243579209627356,
-          "low_tail_utility_ratio": 0.6870546881778646
+          "shf_utility_ratio": 0.8940119976600257,
+          "shf_utility_ratio_stderr": 0.0047195573790071626,
+          "auc_utility_ratio": 0.8384922583149432,
+          "low_tail_utility_ratio": 0.7647470097451003
         }
       }
     },
@@ -47,30 +46,31 @@
       },
       "results": {
         "active_mosh": {
-          "shf_utility_ratio": 0.8502010728173826,
-          "shf_utility_ratio_stderr": 0.07859389030305879,
-          "auc_utility_ratio": 0.6340321594176765,
-          "low_tail_utility_ratio": 0.5811555503861829
+          "shf_utility_ratio": 0.894564145494229,
+          "shf_utility_ratio_stderr": 0.008243083739817813,
+          "auc_utility_ratio": 0.6794924236809472,
+          "low_tail_utility_ratio": 0.6875079838656549
         },
         "active_t_mosh": {
-          "shf_utility_ratio": 0.8855406128429234,
-          "shf_utility_ratio_stderr": 0.04034022969251999,
-          "auc_utility_ratio": 0.6677598219606852,
-          "low_tail_utility_ratio": 0.7343753545536069
+          "shf_utility_ratio": 0.8961879418595352,
+          "shf_utility_ratio_stderr": 0.009127581331431649,
+          "auc_utility_ratio": 0.6976246487562633,
+          "low_tail_utility_ratio": 0.6614818283542029
         },
         "pairwise": {
-          "shf_utility_ratio": 0.3312581150745283,
-          "shf_utility_ratio_stderr": 0.14757565297767405,
-          "auc_utility_ratio": 0.21243047272468205,
+          "shf_utility_ratio": 0.5660334974915848,
+          "shf_utility_ratio_stderr": 0.02221074793926669,
+          "auc_utility_ratio": 0.39116309514696257,
           "low_tail_utility_ratio": 0.0
         },
         "uniform_random": {
-          "shf_utility_ratio": 0.7148283299970678,
-          "shf_utility_ratio_stderr": 0.07835869596960518,
-          "auc_utility_ratio": 0.5819145287893523,
-          "low_tail_utility_ratio": 0.379422666806692
+          "shf_utility_ratio": 0.7621378472111,
+          "shf_utility_ratio_stderr": 0.013611446698628562,
+          "auc_utility_ratio": 0.6437726180689528,
+          "low_tail_utility_ratio": 0.37382290717711036
         }
       }
     }
-  }
+  },
+  "_instances_per_experiment": 300
 }

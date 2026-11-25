@@ -1,0 +1,34 @@
+{
+  "_slice": "test",
+  "_instances_per_experiment": 300,
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "_slice": "test",
+      "_status": {
+        "tmosh_full_pool": "ok"
+      },
+      "results": {
+        "tmosh_full_pool": {
+          "shf_utility_ratio": 0.9937194789436962,
+          "shf_utility_ratio_stderr": 0.0009858973387533252,
+          "auc_utility_ratio": 0.8799547188099246,
+          "low_tail_utility_ratio": 0.9693863702723604
+        }
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "_slice": "test",
+      "_status": {
+        "tmosh_full_pool": "ok"
+      },
+      "results": {
+        "tmosh_full_pool": {
+          "shf_utility_ratio": 0.9072286814700986,
+          "shf_utility_ratio_stderr": 0.007736060912565446,
+          "auc_utility_ratio": 0.7113004301547243,
+          "low_tail_utility_ratio": 0.7114654071545371
+        }
+      }
+    }
+  }
+}

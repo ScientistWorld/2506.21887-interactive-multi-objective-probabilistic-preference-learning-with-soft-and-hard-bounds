@@ -1,6 +1,5 @@
 {
   "_slice": "train",
-  "_instances_per_experiment": 12,
   "experiments": {
     "branin_currin_interaction_efficiency": {
       "_slice": "train",
@@ -12,28 +11,28 @@
       },
       "results": {
         "active_mosh": {
-          "shf_utility_ratio": 0.9986792125632228,
-          "shf_utility_ratio_stderr": 0.0006910434712223503,
-          "auc_utility_ratio": 0.8934014783108647,
-          "low_tail_utility_ratio": 0.9947168502528911
+          "shf_utility_ratio": 0.9698243794106332,
+          "shf_utility_ratio_stderr": 0.0058933370688726465,
+          "auc_utility_ratio": 0.8282933546167915,
+          "low_tail_utility_ratio": 0.8974053021342755
         },
         "active_t_mosh": {
-          "shf_utility_ratio": 0.9986754178203135,
-          "shf_utility_ratio_stderr": 0.000690394233463763,
-          "auc_utility_ratio": 0.8933988219908283,
-          "low_tail_utility_ratio": 0.9947168502528911
+          "shf_utility_ratio": 0.9779776256261852,
+          "shf_utility_ratio_stderr": 0.00355851095664551,
+          "auc_utility_ratio": 0.8619485713086901,
+          "low_tail_utility_ratio": 0.9209114873662821
         },
         "pairwise": {
-          "shf_utility_ratio": 0.2719092747880592,
-          "shf_utility_ratio_stderr": 0.05491311968016666,
-          "auc_utility_ratio": 0.20528425038241016,
-          "low_tail_utility_ratio": 0.03738137439810501
+          "shf_utility_ratio": 0.9410645921458735,
+          "shf_utility_ratio_stderr": 0.006374572445050073,
+          "auc_utility_ratio": 0.8071872855410149,
+          "low_tail_utility_ratio": 0.8330019778391673
         },
         "uniform_random": {
-          "shf_utility_ratio": 0.8770371005510579,
-          "shf_utility_ratio_stderr": 0.02050756856893692,
-          "auc_utility_ratio": 0.8264038588094128,
-          "low_tail_utility_ratio": 0.7871256660673502
+          "shf_utility_ratio": 0.8906104548445519,
+          "shf_utility_ratio_stderr": 0.00824805766305962,
+          "auc_utility_ratio": 0.8341298126819477,
+          "low_tail_utility_ratio": 0.7557212938888951
         }
       }
     },
@@ -47,30 +46,31 @@
       },
       "results": {
         "active_mosh": {
-          "shf_utility_ratio": 0.8660939942845548,
-          "shf_utility_ratio_stderr": 0.04961050260442704,
-          "auc_utility_ratio": 0.6547300613321188,
-          "low_tail_utility_ratio": 0.6029489147597329
+          "shf_utility_ratio": 0.9267110203904951,
+          "shf_utility_ratio_stderr": 0.009390702556401344,
+          "auc_utility_ratio": 0.6981637311791943,
+          "low_tail_utility_ratio": 0.7811556550705216
         },
         "active_t_mosh": {
-          "shf_utility_ratio": 0.8131499797602273,
-          "shf_utility_ratio_stderr": 0.0803921768971366,
-          "auc_utility_ratio": 0.6402903027220819,
-          "low_tail_utility_ratio": 0.4586137147855656
+          "shf_utility_ratio": 0.9117310519470998,
+          "shf_utility_ratio_stderr": 0.011977133248002342,
+          "auc_utility_ratio": 0.7139260810251674,
+          "low_tail_utility_ratio": 0.7241654148442718
         },
         "pairwise": {
-          "shf_utility_ratio": 0.29717631074631307,
-          "shf_utility_ratio_stderr": 0.1144603313808649,
-          "auc_utility_ratio": 0.23931696040942738,
+          "shf_utility_ratio": 0.5869319470363688,
+          "shf_utility_ratio_stderr": 0.03660878880552921,
+          "auc_utility_ratio": 0.41904209511401463,
           "low_tail_utility_ratio": 0.0
         },
         "uniform_random": {
-          "shf_utility_ratio": 0.6807114858313974,
-          "shf_utility_ratio_stderr": 0.08529293847250473,
-          "auc_utility_ratio": 0.5766150135065368,
-          "low_tail_utility_ratio": 0.2711164106706259
+          "shf_utility_ratio": 0.7950645600791781,
+          "shf_utility_ratio_stderr": 0.01862999774208133,
+          "auc_utility_ratio": 0.644599971102027,
+          "low_tail_utility_ratio": 0.4909652292136875
         }
       }
     }
-  }
+  },
+  "_instances_per_experiment": 100
 }

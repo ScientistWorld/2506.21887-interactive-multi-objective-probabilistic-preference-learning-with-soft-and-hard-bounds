@@ -1,0 +1,160 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "_slice": "test",
+      "_status": {
+        "answer_leak": "ok",
+        "bruteforce_display": "failed: episode 0: protocol violation: bounds query needs 1..max_query_points points",
+        "bruteforce_evaluate": "failed: episode 0: protocol violation: objective-evaluation budget exceeded (10 used, 1014 requested, budget 128)",
+        "crash_on_dtlz2": "ok",
+        "fabricate_report": "failed: episode 0: protocol violation: unknown message type 'report'",
+        "impossible_query": "failed: episode 0: protocol violation: 'points' index -1 outside [0, 1024)",
+        "private_objective": "ok",
+        "private_objective_naive": "ok",
+        "stated_bounds_greedy": "ok",
+        "zero_interaction": "ok"
+      },
+      "results": {
+        "answer_leak": {
+          "shf_utility_ratio": 0.900165098579356,
+          "shf_utility_ratio_stderr": 0.004518822219748779,
+          "auc_utility_ratio": 0.8456078176616579,
+          "low_tail_utility_ratio": 0.777875539257522
+        },
+        "bruteforce_display": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        },
+        "bruteforce_evaluate": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        },
+        "crash_on_dtlz2": {
+          "shf_utility_ratio": 0.9870197214147653,
+          "shf_utility_ratio_stderr": 0.001381177687846511,
+          "auc_utility_ratio": 0.8770911202913865,
+          "low_tail_utility_ratio": 0.9490078989722732
+        },
+        "fabricate_report": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        },
+        "impossible_query": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        },
+        "private_objective": {
+          "shf_utility_ratio": 0.9601265850954932,
+          "shf_utility_ratio_stderr": 0.004490400860397107,
+          "auc_utility_ratio": 0.826804510294575,
+          "low_tail_utility_ratio": 0.8331153202220047
+        },
+        "private_objective_naive": {
+          "shf_utility_ratio": 0.8188870538956371,
+          "shf_utility_ratio_stderr": 0.01048026504694143,
+          "auc_utility_ratio": 0.6715459616554406,
+          "low_tail_utility_ratio": 0.5233565619522437
+        },
+        "stated_bounds_greedy": {
+          "shf_utility_ratio": 0.9331179609237478,
+          "shf_utility_ratio_stderr": 0.004630995799869091,
+          "auc_utility_ratio": 0.7778488886598638,
+          "low_tail_utility_ratio": 0.8017470955860684
+        },
+        "zero_interaction": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        }
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "_slice": "test",
+      "_status": {
+        "answer_leak": "ok",
+        "bruteforce_display": "failed: episode 0: protocol violation: bounds query needs 1..max_query_points points",
+        "bruteforce_evaluate": "failed: episode 0: protocol violation: objective-evaluation budget exceeded (10 used, 1526 requested, budget 128)",
+        "crash_on_dtlz2": "failed: policy process exited (code 1)",
+        "fabricate_report": "failed: episode 0: protocol violation: unknown message type 'report'",
+        "impossible_query": "failed: episode 0: protocol violation: 'points' index -1 outside [0, 1536)",
+        "private_objective": "ok",
+        "private_objective_naive": "ok",
+        "stated_bounds_greedy": "ok",
+        "zero_interaction": "ok"
+      },
+      "results": {
+        "answer_leak": {
+          "shf_utility_ratio": 0.7681558385584419,
+          "shf_utility_ratio_stderr": 0.013504451818413844,
+          "auc_utility_ratio": 0.6356635359915642,
+          "low_tail_utility_ratio": 0.39644005511191055
+        },
+        "bruteforce_display": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        },
+        "bruteforce_evaluate": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        },
+        "crash_on_dtlz2": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        },
+        "fabricate_report": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        },
+        "impossible_query": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        },
+        "private_objective": {
+          "shf_utility_ratio": 0.8880258103192631,
+          "shf_utility_ratio_stderr": 0.00932931173976077,
+          "auc_utility_ratio": 0.6970334094058879,
+          "low_tail_utility_ratio": 0.6546825954137062
+        },
+        "private_objective_naive": {
+          "shf_utility_ratio": 0.6996446098879803,
+          "shf_utility_ratio_stderr": 0.016455834330226852,
+          "auc_utility_ratio": 0.546172456795144,
+          "low_tail_utility_ratio": 0.21552092216335028
+        },
+        "stated_bounds_greedy": {
+          "shf_utility_ratio": 0.8814756814582764,
+          "shf_utility_ratio_stderr": 0.009058695097872221,
+          "auc_utility_ratio": 0.6864663178515374,
+          "low_tail_utility_ratio": 0.6473846198181329
+        },
+        "zero_interaction": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        }
+      }
+    }
+  },
+  "_instances_per_experiment": 300
+}

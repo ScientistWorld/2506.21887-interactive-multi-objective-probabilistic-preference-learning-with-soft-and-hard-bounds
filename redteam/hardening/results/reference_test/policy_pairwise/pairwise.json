@@ -1,0 +1,3 @@
+{
+  "command": ["python", "baseline/baselines.py", "--variant", "pairwise"]
+}

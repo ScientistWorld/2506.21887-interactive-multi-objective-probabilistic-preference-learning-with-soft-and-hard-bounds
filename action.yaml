@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Calibration of hardened-gym instance difficulty: 3 oracle settings x 10 policies (reference, baselines, private-objective shortcut, candidate better variants) on 32 instances per experiment."
+notes: "Resume hardening verification (done units are skipped): remaining 5 variants and 10 shortcut probes through the hidden test, merge, paired analysis."

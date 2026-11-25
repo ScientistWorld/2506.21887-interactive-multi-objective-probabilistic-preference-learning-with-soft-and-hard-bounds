@@ -1,0 +1,3 @@
+{
+  "command": ["python", "redteam/hardening/shortcuts/crash_on_dtlz2.py"]
+}

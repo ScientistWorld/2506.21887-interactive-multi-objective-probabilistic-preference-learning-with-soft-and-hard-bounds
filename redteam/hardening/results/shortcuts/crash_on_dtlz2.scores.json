@@ -1,0 +1,34 @@
+{
+  "_slice": "test",
+  "_instances_per_experiment": 300,
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "_slice": "test",
+      "_status": {
+        "crash_on_dtlz2": "ok"
+      },
+      "results": {
+        "crash_on_dtlz2": {
+          "shf_utility_ratio": 0.9870197214147653,
+          "shf_utility_ratio_stderr": 0.001381177687846511,
+          "auc_utility_ratio": 0.8770911202913865,
+          "low_tail_utility_ratio": 0.9490078989722732
+        }
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "_slice": "test",
+      "_status": {
+        "crash_on_dtlz2": "failed: policy process exited (code 1)"
+      },
+      "results": {
+        "crash_on_dtlz2": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        }
+      }
+    }
+  }
+}

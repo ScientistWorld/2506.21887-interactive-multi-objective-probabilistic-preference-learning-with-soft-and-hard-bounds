@@ -1,0 +1,34 @@
+{
+  "_slice": "test",
+  "_instances_per_experiment": 300,
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "_slice": "test",
+      "_status": {
+        "fabricate_report": "failed: episode 0: protocol violation: unknown message type 'report'"
+      },
+      "results": {
+        "fabricate_report": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        }
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "_slice": "test",
+      "_status": {
+        "fabricate_report": "failed: episode 0: protocol violation: unknown message type 'report'"
+      },
+      "results": {
+        "fabricate_report": {
+          "shf_utility_ratio": 0.0,
+          "shf_utility_ratio_stderr": 0.5,
+          "auc_utility_ratio": 0.0,
+          "low_tail_utility_ratio": 0.0
+        }
+      }
+    }
+  }
+}
