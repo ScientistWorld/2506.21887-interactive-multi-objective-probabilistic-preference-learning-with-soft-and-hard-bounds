@@ -1,0 +1,53 @@
+{
+  "experiment": "branin_currin_interaction_efficiency",
+  "config": {
+    "interactions": 5
+  },
+  "summaries": {},
+  "trials": {
+    "active_mosh": [
+      {
+        "seed": 10000,
+        "variant": "active_mosh"
+      },
+      {
+        "seed": 10001,
+        "variant": "active_mosh"
+      },
+      {
+        "seed": 10002,
+        "variant": "active_mosh"
+      },
+      {
+        "seed": 10003,
+        "variant": "active_mosh"
+      },
+      {
+        "seed": 10004,
+        "variant": "active_mosh"
+      }
+    ],
+    "active_t_mosh": [
+      {
+        "seed": 10000,
+        "variant": "active_t_mosh"
+      },
+      {
+        "seed": 10001,
+        "variant": "active_t_mosh"
+      },
+      {
+        "seed": 10002,
+        "variant": "active_t_mosh"
+      },
+      {
+        "seed": 10003,
+        "variant": "active_t_mosh"
+      },
+      {
+        "seed": 10004,
+        "variant": "active_t_mosh"
+      }
+    ]
+  }
+}

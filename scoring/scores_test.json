@@ -1,62 +1,74 @@
 {
   "_slice": "test",
+  "_instances_per_experiment": 8,
   "experiments": {
     "branin_currin_interaction_efficiency": {
       "_slice": "test",
+      "_status": {
+        "active_mosh": "ok",
+        "active_t_mosh": "ok",
+        "pairwise": "ok",
+        "uniform_random": "ok"
+      },
       "results": {
         "active_mosh": {
-          "shf_utility_ratio": 1.0,
-          "shf_utility_ratio_stderr": 0.0,
-          "auc_utility_ratio": 0.9790289069023332,
-          "low_tail_utility_ratio": 1.0,
-          "interaction_units": 10.0
+          "shf_utility_ratio": 0.9959585820753218,
+          "shf_utility_ratio_stderr": 0.002645729317962939,
+          "auc_utility_ratio": 0.8948486197929673,
+          "low_tail_utility_ratio": 0.9838343283012873
         },
         "active_t_mosh": {
-          "shf_utility_ratio": 1.0,
-          "shf_utility_ratio_stderr": 0.0,
-          "auc_utility_ratio": 0.9790289069023332,
-          "low_tail_utility_ratio": 1.0,
-          "interaction_units": 10.0
+          "shf_utility_ratio": 0.999977474552816,
+          "shf_utility_ratio_stderr": 2.2525447183951997e-05,
+          "auc_utility_ratio": 0.8977422594982347,
+          "low_tail_utility_ratio": 0.9999098982112642
         },
         "pairwise": {
-          "shf_utility_ratio": 0.9495038905710406,
-          "shf_utility_ratio_stderr": 0.0032859408887205522,
-          "auc_utility_ratio": 0.907860778068665,
-          "low_tail_utility_ratio": 0.9429949559723416,
-          "interaction_units": 10.0
+          "shf_utility_ratio": 0.3372337608109252,
+          "shf_utility_ratio_stderr": 0.11795332492419239,
+          "auc_utility_ratio": 0.2786321301224339,
+          "low_tail_utility_ratio": 0.0
         },
         "uniform_random": {
-          "shf_utility_ratio": 0.9820451368837593,
-          "shf_utility_ratio_stderr": 0.012915908370092941,
-          "auc_utility_ratio": 0.9178969178220487,
-          "low_tail_utility_ratio": 0.9562225971037023,
-          "interaction_units": 10.0
+          "shf_utility_ratio": 0.869161777813581,
+          "shf_utility_ratio_stderr": 0.04355710320965163,
+          "auc_utility_ratio": 0.8243579209627356,
+          "low_tail_utility_ratio": 0.6870546881778646
         }
       }
     },
     "dtlz2_interaction_efficiency": {
       "_slice": "test",
+      "_status": {
+        "active_mosh": "ok",
+        "active_t_mosh": "ok",
+        "pairwise": "ok",
+        "uniform_random": "ok"
+      },
       "results": {
         "active_mosh": {
-          "shf_utility_ratio": 1.0,
-          "shf_utility_ratio_stderr": 0.0,
-          "auc_utility_ratio": 0.8002978593503931,
-          "low_tail_utility_ratio": 1.0,
-          "interaction_units": 10.0
+          "shf_utility_ratio": 0.8502010728173826,
+          "shf_utility_ratio_stderr": 0.07859389030305879,
+          "auc_utility_ratio": 0.6340321594176765,
+          "low_tail_utility_ratio": 0.5811555503861829
         },
         "active_t_mosh": {
-          "shf_utility_ratio": 0.9787572761123711,
-          "shf_utility_ratio_stderr": 0.021242723887628896,
-          "auc_utility_ratio": 0.8147854592013145,
-          "low_tail_utility_ratio": 0.9362718283371133,
-          "interaction_units": 10.0
+          "shf_utility_ratio": 0.8855406128429234,
+          "shf_utility_ratio_stderr": 0.04034022969251999,
+          "auc_utility_ratio": 0.6677598219606852,
+          "low_tail_utility_ratio": 0.7343753545536069
+        },
+        "pairwise": {
+          "shf_utility_ratio": 0.3312581150745283,
+          "shf_utility_ratio_stderr": 0.14757565297767405,
+          "auc_utility_ratio": 0.21243047272468205,
+          "low_tail_utility_ratio": 0.0
         },
         "uniform_random": {
-          "shf_utility_ratio": 0.39719517161218193,
-          "shf_utility_ratio_stderr": 0.09824356808840239,
-          "auc_utility_ratio": 0.3323624522444297,
-          "low_tail_utility_ratio": 0.23687095589587903,
-          "interaction_units": 10.0
+          "shf_utility_ratio": 0.7148283299970678,
+          "shf_utility_ratio_stderr": 0.07835869596960518,
+          "auc_utility_ratio": 0.5819145287893523,
+          "low_tail_utility_ratio": 0.379422666806692
         }
       }
     }

@@ -1,0 +1,389 @@
+{
+  "experiment": "branin_currin_interaction_efficiency",
+  "config": {
+    "seeds": 5,
+    "grid_size": 32,
+    "interactions": 5,
+    "dense_steps": 14,
+    "query_size": 5,
+    "initial_points": 8,
+    "lambda_particles": 80,
+    "mh_steps": 35,
+    "benchmark": "branin_currin",
+    "output": "outputs/active_mosh_branin_currin.json"
+  },
+  "summaries": {
+    "active_mosh": {
+      "shf_utility_ratio": 0.9954072666449904,
+      "shf_utility_ratio_stderr": 0.0031208758493844906,
+      "auc_utility_ratio": 9.847560287881656,
+      "low_tail_utility_ratio": 0.9927959185816054,
+      "total_evaluations": 78.0,
+      "interaction_units": 10.0
+    },
+    "active_t_mosh": {
+      "shf_utility_ratio": 0.9968480829286692,
+      "shf_utility_ratio_stderr": 0.0031519170713308012,
+      "auc_utility_ratio": 9.874603014750907,
+      "low_tail_utility_ratio": 1.0,
+      "total_evaluations": 83.0,
+      "interaction_units": 10.0
+    }
+  },
+  "trials": {
+    "active_mosh": [
+      {
+        "seed": 20000,
+        "variant": "active_mosh",
+        "final_ratio": 0.984240414643346,
+        "auc": 9.55982971852069,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 78,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 0.701665986730577
+          },
+          {
+            "unit": 2,
+            "ratio": 0.984240414643346
+          },
+          {
+            "unit": 4,
+            "ratio": 0.984240414643346
+          },
+          {
+            "unit": 6,
+            "ratio": 0.984240414643346
+          },
+          {
+            "unit": 8,
+            "ratio": 0.984240414643346
+          },
+          {
+            "unit": 10,
+            "ratio": 0.984240414643346
+          }
+        ]
+      },
+      {
+        "seed": 20001,
+        "variant": "active_mosh",
+        "final_ratio": 1.0,
+        "auc": 9.990741359196292,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 78,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 0.9907413591962927
+          },
+          {
+            "unit": 2,
+            "ratio": 1.0
+          },
+          {
+            "unit": 4,
+            "ratio": 1.0
+          },
+          {
+            "unit": 6,
+            "ratio": 1.0
+          },
+          {
+            "unit": 8,
+            "ratio": 1.0
+          },
+          {
+            "unit": 10,
+            "ratio": 1.0
+          }
+        ]
+      },
+      {
+        "seed": 20002,
+        "variant": "active_mosh",
+        "final_ratio": 1.0,
+        "auc": 9.93235053096265,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 78,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 0.9329138182778569
+          },
+          {
+            "unit": 2,
+            "ratio": 0.9997183563423963
+          },
+          {
+            "unit": 4,
+            "ratio": 1.0
+          },
+          {
+            "unit": 6,
+            "ratio": 1.0
+          },
+          {
+            "unit": 8,
+            "ratio": 1.0
+          },
+          {
+            "unit": 10,
+            "ratio": 1.0
+          }
+        ]
+      },
+      {
+        "seed": 20003,
+        "variant": "active_mosh",
+        "final_ratio": 1.0,
+        "auc": 10.0,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 78,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 1.0
+          },
+          {
+            "unit": 2,
+            "ratio": 1.0
+          },
+          {
+            "unit": 4,
+            "ratio": 1.0
+          },
+          {
+            "unit": 6,
+            "ratio": 1.0
+          },
+          {
+            "unit": 8,
+            "ratio": 1.0
+          },
+          {
+            "unit": 10,
+            "ratio": 1.0
+          }
+        ]
+      },
+      {
+        "seed": 20004,
+        "variant": "active_mosh",
+        "final_ratio": 0.9927959185816054,
+        "auc": 9.754879830728648,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 78,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 0.9045016279116899
+          },
+          {
+            "unit": 2,
+            "ratio": 0.9715996524772325
+          },
+          {
+            "unit": 4,
+            "ratio": 0.9715996524772325
+          },
+          {
+            "unit": 6,
+            "ratio": 0.9927959185816054
+          },
+          {
+            "unit": 8,
+            "ratio": 0.9927959185816054
+          },
+          {
+            "unit": 10,
+            "ratio": 0.9927959185816054
+          }
+        ]
+      }
+    ],
+    "active_t_mosh": [
+      {
+        "seed": 20000,
+        "variant": "active_t_mosh",
+        "final_ratio": 0.984240414643346,
+        "auc": 9.55982971852069,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 83,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 0.701665986730577
+          },
+          {
+            "unit": 2,
+            "ratio": 0.984240414643346
+          },
+          {
+            "unit": 4,
+            "ratio": 0.984240414643346
+          },
+          {
+            "unit": 6,
+            "ratio": 0.984240414643346
+          },
+          {
+            "unit": 8,
+            "ratio": 0.984240414643346
+          },
+          {
+            "unit": 10,
+            "ratio": 0.984240414643346
+          }
+        ]
+      },
+      {
+        "seed": 20001,
+        "variant": "active_t_mosh",
+        "final_ratio": 1.0,
+        "auc": 9.990741359196292,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 83,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 0.9907413591962927
+          },
+          {
+            "unit": 2,
+            "ratio": 1.0
+          },
+          {
+            "unit": 4,
+            "ratio": 1.0
+          },
+          {
+            "unit": 6,
+            "ratio": 1.0
+          },
+          {
+            "unit": 8,
+            "ratio": 1.0
+          },
+          {
+            "unit": 10,
+            "ratio": 1.0
+          }
+        ]
+      },
+      {
+        "seed": 20002,
+        "variant": "active_t_mosh",
+        "final_ratio": 1.0,
+        "auc": 9.93235053096265,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 83,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 0.9329138182778569
+          },
+          {
+            "unit": 2,
+            "ratio": 0.9997183563423963
+          },
+          {
+            "unit": 4,
+            "ratio": 1.0
+          },
+          {
+            "unit": 6,
+            "ratio": 1.0
+          },
+          {
+            "unit": 8,
+            "ratio": 1.0
+          },
+          {
+            "unit": 10,
+            "ratio": 1.0
+          }
+        ]
+      },
+      {
+        "seed": 20003,
+        "variant": "active_t_mosh",
+        "final_ratio": 1.0,
+        "auc": 10.0,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 83,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 1.0
+          },
+          {
+            "unit": 2,
+            "ratio": 1.0
+          },
+          {
+            "unit": 4,
+            "ratio": 1.0
+          },
+          {
+            "unit": 6,
+            "ratio": 1.0
+          },
+          {
+            "unit": 8,
+            "ratio": 1.0
+          },
+          {
+            "unit": 10,
+            "ratio": 1.0
+          }
+        ]
+      },
+      {
+        "seed": 20004,
+        "variant": "active_t_mosh",
+        "final_ratio": 1.0,
+        "auc": 9.890093465074902,
+        "best_possible_ratio": 1.0,
+        "total_evaluations": 83,
+        "interaction_units": 10.0,
+        "history": [
+          {
+            "unit": 0,
+            "ratio": 0.9045016279116899
+          },
+          {
+            "unit": 2,
+            "ratio": 0.9927959185816054
+          },
+          {
+            "unit": 4,
+            "ratio": 1.0
+          },
+          {
+            "unit": 6,
+            "ratio": 1.0
+          },
+          {
+            "unit": 8,
+            "ratio": 1.0
+          },
+          {
+            "unit": 10,
+            "ratio": 1.0
+          }
+        ]
+      }
+    ]
+  }
+}
