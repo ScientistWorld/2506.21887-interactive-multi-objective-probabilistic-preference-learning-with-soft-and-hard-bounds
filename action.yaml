@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Resume hardening verification (done units are skipped): remaining 5 variants and 10 shortcut probes through the hidden test, merge, paired analysis."
+notes: "Hardened: DM oracle and scoring moved to eval/ (policies scored interactively on 300 secret held-out DMs/experiment), paper's method restored; better variants +0.019..+0.023 (2.4-2.9 s.e.), ablations and all shortcuts score lower. See HARDENING.md."
