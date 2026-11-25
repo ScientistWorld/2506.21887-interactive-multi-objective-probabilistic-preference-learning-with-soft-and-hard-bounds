@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Smoke/calibration run of the hardened gym: oracle-in-eval protocol, reference + baselines on 12 train / 8 test instances, variants and shortcut probes on 8 test instances; measures per-episode cost."
+notes: "Calibration of hardened-gym instance difficulty: 3 oracle settings x 10 policies (reference, baselines, private-objective shortcut, candidate better variants) on 32 instances per experiment."
