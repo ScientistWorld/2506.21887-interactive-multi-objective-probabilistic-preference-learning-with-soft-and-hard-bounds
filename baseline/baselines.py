@@ -5,9 +5,10 @@
   [Biyik et al., 2019]. The preference posterior uses the Plackett-Luce
   (Bradley-Terry for two items) likelihood with Metropolis-Hastings, the same
   inference used for the other ranking-based mechanisms. Each query is the
-  most informative pair of not-yet-shown points from a pool of candidates
-  evaluated at random at the start of the episode; utilities use the
-  decision-maker's initial stated bounds.
+  most informative pair of not-yet-shown Pareto-optimal points (falling back
+  to the next non-dominated layers once those are used up) from a pool of
+  candidates evaluated at random at the start of the episode; utilities use
+  the decision-maker's initial stated bounds.
 * ``uniform_random``: pairwise feedback on uniformly random pairs of
   candidates (random query selection).
 
@@ -63,6 +64,22 @@ def metropolis_hastings(rng, comparisons, hard, soft, start) -> np.ndarray:
     return np.asarray(samples)
 
 
+def pareto_layers(Y: np.ndarray) -> np.ndarray:
+    """Non-dominated sorting (maximisation): 0 = Pareto-optimal within Y."""
+    layer = np.full(len(Y), -1)
+    remaining = np.arange(len(Y))
+    k = 0
+    while remaining.size:
+        sub = Y[remaining]
+        ge = np.all(sub[None, :, :] >= sub[:, None, :], axis=2)
+        gt = np.any(sub[None, :, :] > sub[:, None, :], axis=2)
+        dominated = np.any(ge & gt, axis=1)
+        layer[remaining[~dominated]] = k
+        remaining = remaining[dominated]
+        k += 1
+    return layer
+
+
 def binary_entropy(p: np.ndarray) -> np.ndarray:
     p = np.clip(p, 1e-12, 1.0 - 1e-12)
     return -(p * np.log(p) + (1.0 - p) * np.log(1.0 - p))
@@ -81,13 +98,18 @@ def run_pairwise(ep: EpisodeClient) -> None:
     comparisons: list[tuple[np.ndarray, np.ndarray]] = []
     ii, jj = np.triu_indices(len(pool), k=1)
     shown = np.zeros(len(pool), dtype=bool)
+    layers = pareto_layers(Y_pool)
     cost = int(ep.costs["pairwise"])
     while ep.units_left >= cost:
         S = chebyshev(util[None, :, :], particles[:, None, :])  # particles x pool
         p = 1.0 / (1.0 + np.exp(-(S[:, ii] - S[:, jj])))
         gain = binary_entropy(p.mean(axis=0)) - binary_entropy(p).mean(axis=0)
-        if not np.all(shown[ii] | shown[jj]):
-            gain[shown[ii] | shown[jj]] = -np.inf
+        depth = 0
+        while np.sum(~shown & (layers <= depth)) < 2 and depth <= layers.max():
+            depth += 1
+        allowed = ~shown & (layers <= depth)
+        if np.sum(allowed) >= 2:
+            gain[~(allowed[ii] & allowed[jj])] = -np.inf
         best = int(np.argmax(gain))
         shown[ii[best]] = shown[jj[best]] = True
         a, b = pool[ii[best]], pool[jj[best]]

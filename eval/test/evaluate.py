@@ -34,7 +34,7 @@ from oracle import EXPERIMENTS, Episode, Instance, ProtocolError  # noqa: E402
 
 SLICE = "test"
 SECRET_PATH = Path(__file__).resolve().parent / "SECRET"
-N_INSTANCES = 150
+N_INSTANCES = 300
 MESSAGE_TIMEOUT_S = 600.0
 TAIL_FRACTION = 0.2
 WORST = {

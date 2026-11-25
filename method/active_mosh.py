@@ -62,6 +62,8 @@ class Settings:
     gp_hyperopt: bool = False
     max_rounds: int = 1000
     seed_offset: int = 0
+    full_pool: bool = False          # sparse step over every evaluated, not yet displayed point
+    fill_display: bool = False       # use the sixth display slot when T-MoSH finds nothing
 
 
 # ---------------------------------------------------------------------------
@@ -297,6 +299,9 @@ class ActiveMoSH:
         if self.cfg.random_queries:
             return dense[:k]
         pool = list(dense)
+        if self.cfg.full_pool:
+            shown = set(ep.displayed)
+            pool += [i for i in ep.evaluated if i not in shown and i not in set(dense)]
         if len(pool) < k:  # budget exhausted: top up with the best evaluated, not yet displayed points
             lam_bar = np.mean(st.particles, axis=0)
             rest = [i for i in ep.evaluated if i not in pool and i not in ep.displayed] or \
@@ -306,6 +311,12 @@ class ActiveMoSH:
         lam_idx = rng.integers(len(st.particles), size=self.cfg.sparse_lambdas)
         F = coverage_matrix(ep.Y(pool), st.particles[lam_idx], hard, soft)
         chosen = mosh_sparse(F, k)
+        self.extra = None
+        rest = [j for j in range(len(pool)) if j not in chosen]
+        if rest:
+            cover = np.max(F[:, chosen], axis=1)
+            gains = np.mean(np.maximum(cover[:, None], F[:, rest]), axis=0)
+            self.extra = pool[rest[int(np.argmax(gains))]]
         return [pool[j] for j in chosen]
 
     # -- step 3: T-MoSH sensitivity point -------------------------------------------
@@ -401,6 +412,8 @@ class ActiveMoSH:
             dense = self.dense_set(ep, st, gp, rng, n_dense)
             query = self.sparse_query(ep, st, rng, dense)
             sensitivity = self.sensitivity_point(ep, st, gp, rng, query) if cfg.tmosh else []
+            if cfg.fill_display and not sensitivity and getattr(self, "extra", None) is not None:
+                sensitivity = [self.extra]
             hard_before, soft_before = ep.hard.copy(), ep.soft.copy()
             reply = ep.query("bounds", query, sensitivity)
             self.update(ep, st, rng, reply, hard_before, soft_before)
@@ -426,6 +439,8 @@ def main() -> None:
     parser.add_argument("--random-queries", action="store_true")
     parser.add_argument("--trend-bounds", action="store_true")
     parser.add_argument("--gp-hyperopt", action="store_true")
+    parser.add_argument("--full-pool", action="store_true")
+    parser.add_argument("--fill-display", action="store_true")
     args = parser.parse_args()
     settings = Settings(**VARIANTS[args.variant])
     for name in ("dense_steps", "bound_sigma", "pl_temperature", "max_rounds", "seed_offset"):
@@ -437,6 +452,8 @@ def main() -> None:
     settings.random_queries = args.random_queries
     settings.trend_bounds = args.trend_bounds
     settings.gp_hyperopt = args.gp_hyperopt
+    settings.full_pool = args.full_pool
+    settings.fill_display = args.fill_display
     serve(ActiveMoSH(settings).run_episode)
 
 

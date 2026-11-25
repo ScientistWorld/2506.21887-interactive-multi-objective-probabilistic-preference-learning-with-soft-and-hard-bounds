@@ -29,7 +29,7 @@ from oracle import EXPERIMENTS, Episode, Instance, ProtocolError  # noqa: E402
 
 SLICE = "train"
 INSTANCE_KEY = "public-train-instances-v3"
-N_INSTANCES = 40
+N_INSTANCES = 100
 MESSAGE_TIMEOUT_S = 600.0
 TAIL_FRACTION = 0.2
 WORST = {
