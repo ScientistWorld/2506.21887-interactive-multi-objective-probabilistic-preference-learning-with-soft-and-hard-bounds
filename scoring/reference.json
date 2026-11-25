@@ -1,79 +1,101 @@
 {
   "experiments": {
     "branin_currin_interaction_efficiency": {
-      "description": "Branin-Currin two-objective simulated decision-maker interaction efficiency, approximated from Figure 3. Scores are SHF Utility Ratio after 10 interaction units.",
+      "description": "Branin-Currin two-objective interaction efficiency (paper Figure 3, left; values read from the figure, 10 trials). Every method gets 10 interaction units (bound adjustment = 2, pairwise comparison = 1, ranking of k points = k). Gym instances: randomly rotated and mildly warped Branin-Currin over 1024 random candidates, 128 objective evaluations, hidden decision-makers drawn as in paper A.4.1.",
       "weight": 0.6,
       "primary_metric": "shf_utility_ratio",
       "metrics": {
         "shf_utility_ratio": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean final soft-hard utility ratio after the fixed interaction budget."
-        },
-        "shf_utility_ratio_stderr": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Uncertainty of the final utility ratio across scored trials."
+          "description": "Mean over held-out decision-makers of the SHF utility ratio (paper Eq. 2) of the best point displayed within the 10-unit interaction budget, computed by the evaluator under the decision-maker's hidden bounds and preferences."
         },
         "auc_utility_ratio": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Budget-normalized area under the utility-ratio curve, rewarding methods that reach good tradeoffs early rather than only at the final step."
+          "coefficient": 0.5,
+          "description": "Mean over decision-makers of the SHF utility ratio averaged over interaction units 1..10 (area under the ratio-vs-units curve, the paper's ablation metric); rewards reaching good tradeoffs early."
         },
         "low_tail_utility_ratio": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Lower-quartile final utility ratio across trials, catching methods that improve the mean by failing badly on hard seeds."
+          "coefficient": 0.3,
+          "description": "Mean final SHF utility ratio over the worst 20% of decision-makers; catches methods that raise the mean by failing on hard decision-makers."
         },
-        "interaction_units": {
+        "shf_utility_ratio_stderr": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean number of paper-defined cognitive interaction units consumed."
+          "coefficient": -0.05,
+          "description": "Standard error of the final SHF utility ratio across decision-makers (reported by the paper with each mean)."
         }
       },
       "results": {
-        "active_mosh": {"type": "proposed", "shf_utility_ratio": 0.90, "shf_utility_ratio_stderr": 0.04, "interaction_units": 10.0},
-        "active_t_mosh": {"type": "proposed", "shf_utility_ratio": 0.98, "shf_utility_ratio_stderr": 0.01, "interaction_units": 10.0},
-        "pairwise": {"type": "baseline", "shf_utility_ratio": 0.82, "shf_utility_ratio_stderr": 0.05, "interaction_units": 10.0},
-        "uniform_random": {"type": "baseline", "shf_utility_ratio": 0.84, "shf_utility_ratio_stderr": 0.05, "interaction_units": 10.0}
+        "active_mosh": {
+          "type": "proposed",
+          "shf_utility_ratio": 0.9,
+          "shf_utility_ratio_stderr": 0.04
+        },
+        "active_t_mosh": {
+          "type": "proposed",
+          "shf_utility_ratio": 0.98,
+          "shf_utility_ratio_stderr": 0.01
+        },
+        "pairwise": {
+          "type": "baseline",
+          "shf_utility_ratio": 0.82,
+          "shf_utility_ratio_stderr": 0.05
+        },
+        "uniform_random": {
+          "type": "baseline",
+          "shf_utility_ratio": 0.84,
+          "shf_utility_ratio_stderr": 0.05
+        }
       }
     },
     "dtlz2_interaction_efficiency": {
-      "description": "DTLZ2 three-objective simulated decision-maker interaction efficiency, approximated from Figure 4. Scores are SHF Utility Ratio after 10 interaction units.",
+      "description": "DTLZ2 three-objective interaction efficiency (paper Figure 4; values read from the figure, 10 trials; the paper's baselines use information-gain querying). Same budget and decision-maker model as Branin-Currin; gym instances are randomly rotated and mildly warped 3-input DTLZ2 over 1536 random candidates.",
       "weight": 0.4,
       "primary_metric": "shf_utility_ratio",
       "metrics": {
         "shf_utility_ratio": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean final soft-hard utility ratio after the fixed interaction budget."
-        },
-        "shf_utility_ratio_stderr": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Uncertainty of the final utility ratio across scored trials."
+          "description": "Mean over held-out decision-makers of the SHF utility ratio (paper Eq. 2) of the best point displayed within the 10-unit interaction budget, computed by the evaluator under the decision-maker's hidden bounds and preferences."
         },
         "auc_utility_ratio": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Budget-normalized area under the utility-ratio curve, rewarding methods that reach good tradeoffs early rather than only at the final step."
+          "coefficient": 0.5,
+          "description": "Mean over decision-makers of the SHF utility ratio averaged over interaction units 1..10 (area under the ratio-vs-units curve, the paper's ablation metric); rewards reaching good tradeoffs early."
         },
         "low_tail_utility_ratio": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Lower-quartile final utility ratio across trials, catching methods that improve the mean by failing badly on hard seeds."
+          "coefficient": 0.3,
+          "description": "Mean final SHF utility ratio over the worst 20% of decision-makers; catches methods that raise the mean by failing on hard decision-makers."
         },
-        "interaction_units": {
+        "shf_utility_ratio_stderr": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean number of paper-defined cognitive interaction units consumed."
+          "coefficient": -0.05,
+          "description": "Standard error of the final SHF utility ratio across decision-makers (reported by the paper with each mean)."
         }
       },
       "results": {
-        "active_mosh": {"type": "proposed", "shf_utility_ratio": 0.98, "shf_utility_ratio_stderr": 0.01, "interaction_units": 10.0},
-        "active_t_mosh": {"type": "proposed", "shf_utility_ratio": 0.87, "shf_utility_ratio_stderr": 0.08, "interaction_units": 10.0},
-        "pairwise": {"type": "baseline", "shf_utility_ratio": 0.78, "shf_utility_ratio_stderr": 0.12, "interaction_units": 10.0},
-        "uniform_random": {"type": "baseline", "shf_utility_ratio": 0.64, "shf_utility_ratio_stderr": 0.09, "interaction_units": 10.0}
+        "active_mosh": {
+          "type": "proposed",
+          "shf_utility_ratio": 0.98,
+          "shf_utility_ratio_stderr": 0.01
+        },
+        "active_t_mosh": {
+          "type": "proposed",
+          "shf_utility_ratio": 0.87,
+          "shf_utility_ratio_stderr": 0.08
+        },
+        "pairwise": {
+          "type": "baseline",
+          "shf_utility_ratio": 0.78,
+          "shf_utility_ratio_stderr": 0.12
+        },
+        "uniform_random": {
+          "type": "baseline",
+          "shf_utility_ratio": 0.64,
+          "shf_utility_ratio_stderr": 0.09
+        }
       }
     }
   }

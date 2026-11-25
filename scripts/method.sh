@@ -1,25 +1,11 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
+# Register the paper's method (Active-MoSH and Active-T-MoSH) as policies and
+# score them. The method needs no training: the evaluator runs the policy
+# interactively against simulated decision-makers.
 set -e
-
 cd /home/user
-
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
-OUTPUT_PATH="outputs/active_mosh_branin_currin.json"
-args=("$@")
-for ((i=0; i<${#args[@]}; i++)); do
-    if [[ "${args[$i]}" == "--output" && $((i + 1)) -lt ${#args[@]} ]]; then
-        OUTPUT_PATH="${args[$((i + 1))]}"
-    elif [[ "${args[$i]}" == --output=* ]]; then
-        OUTPUT_PATH="${args[$i]#--output=}"
-    fi
+export PYTHONPATH=/home/user
+mkdir -p outputs/policies
+for v in active_mosh active_t_mosh; do
+    printf '{\n  "command": ["python", "method/active_mosh.py", "--variant", "%s"]\n}\n' "$v" > "outputs/policies/$v.json"
 done
-
-python method/active_mosh.py "$@"
-bash scripts/evaluate.sh "$OUTPUT_PATH"

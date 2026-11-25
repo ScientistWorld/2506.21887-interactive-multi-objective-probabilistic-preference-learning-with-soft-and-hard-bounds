@@ -1,45 +1,13 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation entry point: score every registered policy
+# (outputs/policies/<method_key>.json) on the public instances and write
+# scoring/scores.json. Uses only eval/ code; never imports method/.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh                            # evaluate all outputs/*.json artifacts
-#   ./evaluate.sh outputs/custom_run.json    # evaluate a specific artifact
-#
-# Called from run.sh after training, or independently.
-
+# A policy is any command that speaks the JSON-lines protocol described in
+# briefing/evaluation.md (helper: data/protocol.py). Register one with:
+#   echo '{"command": ["python", "method/my_policy.py"]}' > outputs/policies/my_method.json
 set -e
-
 cd /home/user
-
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
+export PYTHONPATH=/home/user
 mkdir -p scoring
-
-if [[ $# -eq 0 ]]; then
-    rm -f scoring/scores.json
-    shopt -s nullglob
-    artifacts=(outputs/*.json)
-    if [[ ${#artifacts[@]} -eq 0 ]]; then
-        echo "No output artifacts found under outputs/*.json" >&2
-        exit 1
-    fi
-    for input_path in "${artifacts[@]}"; do
-        python eval/evaluate_outputs.py --input "$input_path" --scores scoring/scores.json
-    done
-else
-    for input_path in "$@"; do
-        python eval/evaluate_outputs.py --input "$input_path" --scores scoring/scores.json
-    done
-fi
+python eval/train/evaluate.py --scores scoring/scores.json --logs outputs/eval_logs/dev

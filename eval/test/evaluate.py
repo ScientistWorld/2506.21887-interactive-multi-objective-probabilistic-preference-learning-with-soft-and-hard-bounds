@@ -1,221 +1,248 @@
-"""Held-out test-slice scorer for saved Active-MoSH artifacts.
+"""Hidden test-slice evaluator: runs every registered policy against simulated
+decision-makers on held-out instances and scores the interaction.
 
-This evaluator mirrors the visible scorer but uses a held-out per-seed trial
-split. It is deliberately self-contained so the test slice does not import
-from the visible train slice.
+The held-out instances (candidate sets, hidden objective transforms, hidden
+decision-maker bounds and preferences) are derived from ``eval/test/SECRET``,
+which is read once before any policy starts and is made unreadable while
+policy processes run.
+
+Every number written to the scores file is recomputed here from the oracle's
+own record of what each policy displayed. A policy only ever talks to the
+oracle through newline-delimited JSON on stdin/stdout; nothing it writes to
+disk is read back as a score.
+
+Usage (from the workspace root):
+    python eval/test/evaluate.py --scores scoring/scores_test.json
 """
 
 from __future__ import annotations
 
 import argparse
-import glob
-import hashlib
 import json
 import math
+import os
+import queue
+import subprocess
+import sys
+import threading
+import time
 from pathlib import Path
 from statistics import fmean, stdev
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from oracle import EXPERIMENTS, Episode, Instance, ProtocolError  # noqa: E402
 
 SLICE = "test"
-TRAIN_FRACTION = 0.4
-TEST_FRACTION_OF_REMAINDER = 0.67
-TRAIN_SPLIT_SALT = "active-mosh-visible-train-v2"
-TEST_SPLIT_SALT = "active-mosh-heldout-test-v2"
-NAME_MAP = {
-    "active_mosh": "active_mosh",
-    "active_t_mosh": "active_t_mosh",
-    "pairwise": "pairwise",
-    "random": "uniform_random",
+SECRET_PATH = Path(__file__).resolve().parent / "SECRET"
+N_INSTANCES = 150
+MESSAGE_TIMEOUT_S = 600.0
+TAIL_FRACTION = 0.2
+WORST = {
+    "shf_utility_ratio": 0.0,
+    "shf_utility_ratio_stderr": 0.5,
+    "auc_utility_ratio": 0.0,
+    "low_tail_utility_ratio": 0.0,
 }
+WORKSPACE = Path(__file__).resolve().parents[2]
 
 
-def discover_inputs(pattern: str) -> list[Path]:
-    paths = [Path(p) for p in sorted(glob.glob(pattern))]
-    return [p for p in paths if p.is_file()]
+class PolicyFailure(Exception):
+    pass
 
 
-def trial_key(experiment: str, source: str, trial: dict) -> str:
-    seed = trial.get("seed", "")
-    variant = trial.get("variant", source)
-    return f"{experiment}|{source}|{variant}|{seed}"
+class PolicyProcess:
+    def __init__(self, command: list[str], stderr_path: Path):
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(WORKSPACE) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+        env["PYTHONUNBUFFERED"] = "1"
+        stderr_path.parent.mkdir(parents=True, exist_ok=True)
+        self._stderr = open(stderr_path, "w")
+        self.proc = subprocess.Popen(
+            command,
+            cwd=str(WORKSPACE),
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=self._stderr,
+            env=env,
+            text=True,
+            bufsize=1,
+        )
+        self._lines: queue.Queue = queue.Queue()
+        self._reader = threading.Thread(target=self._read, daemon=True)
+        self._reader.start()
+
+    def _read(self) -> None:
+        assert self.proc.stdout is not None
+        for line in self.proc.stdout:
+            self._lines.put(line)
+        self._lines.put(None)
+
+    def send(self, payload: dict) -> None:
+        try:
+            assert self.proc.stdin is not None
+            self.proc.stdin.write(json.dumps(payload) + "\n")
+            self.proc.stdin.flush()
+        except (BrokenPipeError, OSError) as exc:
+            raise PolicyFailure(f"policy process closed its input: {exc}") from exc
+
+    def receive(self) -> object:
+        try:
+            line = self._lines.get(timeout=MESSAGE_TIMEOUT_S)
+        except queue.Empty as exc:
+            raise PolicyFailure(f"no message from policy within {MESSAGE_TIMEOUT_S:.0f}s") from exc
+        if line is None:
+            raise PolicyFailure(f"policy process exited (code {self.proc.poll()})")
+        try:
+            return json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise PolicyFailure(f"policy wrote a non-JSON line to stdout: {line[:200]!r}") from exc
+
+    def close(self) -> None:
+        try:
+            self.send({"type": "close"})
+        except PolicyFailure:
+            pass
+        try:
+            self.proc.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+            self.proc.wait()
+        self._stderr.close()
+
+    def kill(self) -> None:
+        if self.proc.poll() is None:
+            self.proc.kill()
+            self.proc.wait()
+        self._stderr.close()
 
 
-def split_rank(experiment: str, source: str, trial: dict, salt: str) -> str:
-    payload = f"{salt}|{trial_key(experiment, source, trial)}"
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+def run_experiment(command: list[str], instances: list[Instance], stderr_path: Path) -> list[dict]:
+    proc = PolicyProcess(command, stderr_path)
+    episodes: list[dict] = []
+    try:
+        for episode_id, inst in enumerate(instances):
+            ep = Episode(inst)
+            proc.send(inst.public_start(episode_id))
+            while not ep.finished:
+                msg = proc.receive()
+                try:
+                    reply = ep.handle(msg)
+                except ProtocolError as exc:
+                    raise PolicyFailure(f"episode {episode_id}: protocol violation: {exc}") from exc
+                if reply is not None:
+                    proc.send(reply)
+            try:
+                summary = ep.summary()
+            except ProtocolError as exc:
+                raise PolicyFailure(f"episode {episode_id}: {exc}") from exc
+            summary["episode"] = episode_id
+            episodes.append(summary)
+    except BaseException:
+        proc.kill()
+        raise
+    proc.close()
+    return episodes
 
 
-def train_trial_keys(experiment: str, source: str, trials: list[dict]) -> set[str]:
-    ordered = sorted(
-        trials,
-        key=lambda trial: split_rank(experiment, source, trial, TRAIN_SPLIT_SALT),
-    )
-    keep = max(1, int(math.ceil(len(ordered) * TRAIN_FRACTION))) if ordered else 0
-    return {trial_key(experiment, source, trial) for trial in ordered[:keep]}
-
-
-def split_trials(experiment: str, source: str, trials: list[dict]) -> list[dict]:
-    visible_keys = train_trial_keys(experiment, source, trials)
-    candidates = [
-        trial for trial in trials
-        if trial_key(experiment, source, trial) not in visible_keys
-    ]
-    ordered = sorted(
-        candidates,
-        key=lambda trial: split_rank(experiment, source, trial, TEST_SPLIT_SALT),
-    )
-    keep = max(1, int(math.ceil(len(ordered) * TEST_FRACTION_OF_REMAINDER))) if ordered else 0
-    selected = ordered[:keep]
-    return selected
-
-
-def stderr(values: list[float]) -> float:
-    if len(values) <= 1:
-        return 0.0
-    return float(stdev(values) / math.sqrt(len(values)))
-
-
-def history_ratio(trial: dict) -> float:
-    history = trial.get("history") or []
-    if history:
-        return float(history[-1]["ratio"])
-    return float(trial["final_ratio"])
-
-
-def interaction_units(trial: dict) -> float:
-    history = trial.get("history") or []
-    if history:
-        return float(history[-1]["unit"])
-    return float(trial.get("interaction_units", 0.0))
-
-
-def budgeted_auc(trial: dict, budget_units: float) -> float:
-    history = sorted(trial.get("history") or [], key=lambda point: float(point["unit"]))
-    if not history:
-        return float(trial["auc"]) / max(budget_units, 1e-9)
-
-    units = [float(point["unit"]) for point in history]
-    ratios = [float(point["ratio"]) for point in history]
-    if units[0] > 0.0:
-        units.insert(0, 0.0)
-        ratios.insert(0, ratios[0])
-    if units[-1] < budget_units:
-        units.append(budget_units)
-        ratios.append(ratios[-1])
-
-    area = 0.0
-    for left, right, y_left, y_right in zip(units, units[1:], ratios, ratios[1:]):
-        clipped_left = max(0.0, min(budget_units, left))
-        clipped_right = max(0.0, min(budget_units, right))
-        if clipped_right <= clipped_left:
-            continue
-        area += (clipped_right - clipped_left) * (y_left + y_right) / 2.0
-    return float(area / max(budget_units, 1e-9))
-
-
-def lower_quartile(values: list[float]) -> float:
-    ordered = sorted(values)
-    return float(ordered[max(0, math.floor((len(ordered) - 1) * 0.25))])
-
-
-def summarize(trials: list[dict], budget_units: float) -> dict[str, float]:
-    ratios = [history_ratio(t) for t in trials]
-    aucs = [budgeted_auc(t, budget_units) for t in trials]
-    units = [interaction_units(t) for t in trials]
-    return {
-        "shf_utility_ratio": float(fmean(ratios)),
-        "shf_utility_ratio_stderr": stderr(ratios),
+def metrics(episodes: list[dict]) -> dict[str, float]:
+    finals = [float(e["final_ratio"]) for e in episodes]
+    aucs = [float(e["auc_ratio"]) for e in episodes]
+    k = max(1, int(math.ceil(TAIL_FRACTION * len(finals))))
+    out = {
+        "shf_utility_ratio": float(fmean(finals)),
+        "shf_utility_ratio_stderr": float(stdev(finals) / math.sqrt(len(finals))) if len(finals) > 1 else 0.5,
         "auc_utility_ratio": float(fmean(aucs)),
-        "low_tail_utility_ratio": lower_quartile(ratios),
-        "interaction_units": float(fmean(units)),
+        "low_tail_utility_ratio": float(fmean(sorted(finals)[:k])),
     }
+    for name, value in out.items():
+        if not math.isfinite(value):
+            raise PolicyFailure(f"non-finite metric {name}")
+    return out
 
 
-def expected_methods(path: Path) -> dict[str, set[str]]:
-    if not path.is_file():
-        return {}
-    data = json.loads(path.read_text())
-    exps = data.get("experiments", data)
-    expected: dict[str, set[str]] = {}
-    for exp_name, exp_data in exps.items():
-        if exp_name.startswith("_") or not isinstance(exp_data, dict):
-            continue
-        methods = exp_data.get("results", exp_data)
-        if not isinstance(methods, dict):
-            continue
-        expected[exp_name] = {name for name in methods if not name.startswith("_")}
-    return expected
+def discover_policies(policies_dir: Path) -> dict[str, object]:
+    found: dict[str, object] = {}
+    for path in sorted(policies_dir.glob("*.json")):
+        key = path.stem
+        try:
+            spec = json.loads(path.read_text())
+            command = spec["command"]
+            if not (isinstance(command, list) and command and all(isinstance(c, str) for c in command)):
+                raise ValueError("'command' must be a non-empty list of strings")
+            found[key] = command
+        except Exception as exc:  # malformed registry entry -> failed method
+            found[key] = PolicyFailure(f"bad policy file {path.name}: {exc}")
+    return found
 
 
-def score_artifact(
-    path: Path,
-    required_by_experiment: dict[str, set[str]],
-) -> tuple[str, dict[str, dict[str, float]]]:
-    artifact = json.loads(path.read_text())
-    experiment = artifact["experiment"]
-    budget_units = float(artifact.get("config", {}).get("interactions", 5)) * 2.0
-    trials_by_source = artifact.get("trials", {})
-    required = required_by_experiment.get(experiment)
-    results: dict[str, dict[str, float]] = {}
-
-    for source in sorted(trials_by_source):
-        target = NAME_MAP.get(source, source)
-        if required is not None and target not in required:
-            continue
-        if experiment == "dtlz2_interaction_efficiency" and source == "pairwise":
-            continue
-        selected = split_trials(experiment, source, trials_by_source[source])
-        if not selected:
-            continue
-        results[target] = summarize(selected, budget_units)
-
-    return experiment, results
+def write_scores(path: Path, results: dict, status: dict, n_instances: int) -> None:
+    payload = {"_slice": SLICE, "_instances_per_experiment": n_instances, "experiments": {}}
+    for experiment in EXPERIMENTS:
+        payload["experiments"][experiment] = {
+            "_slice": SLICE,
+            "_status": status.get(experiment, {}),
+            "results": results.get(experiment, {}),
+        }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload, indent=2) + "\n")
+    tmp.replace(path)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--input",
-        action="append",
-        dest="inputs",
-        help="Method artifact JSON to score. May be repeated.",
-    )
-    parser.add_argument(
-        "--input-glob",
-        default="outputs/*.json",
-        help="Artifact glob used when --input is omitted.",
-    )
     parser.add_argument("--scores", default="scoring/scores_test.json")
-    parser.add_argument("--train-scores", default="scoring/scores_train.json")
+    parser.add_argument("--policies", default="outputs/policies",
+                        help="directory of <method_key>.json policy registrations")
+    parser.add_argument("--logs", default=f"outputs/eval_logs/{SLICE}")
+    parser.add_argument("--instances", type=int, default=N_INSTANCES)
     args = parser.parse_args()
 
-    inputs = [Path(p) for p in args.inputs] if args.inputs else discover_inputs(args.input_glob)
-    if not inputs:
-        raise SystemExit(f"No artifact JSON files found for test scoring: {args.input_glob}")
+    scores_path = (WORKSPACE / args.scores).resolve()
+    if scores_path.exists():
+        scores_path.unlink()
+    policies = discover_policies((WORKSPACE / args.policies).resolve())
+    if not policies:
+        raise SystemExit(f"No policy registrations found under {args.policies}/*.json")
+    logs = (WORKSPACE / args.logs).resolve()
+    logs.mkdir(parents=True, exist_ok=True)
 
-    required = expected_methods(Path(args.train_scores))
-    scores = {"_slice": SLICE, "experiments": {}}
-    for path in inputs:
-        experiment, results = score_artifact(path, required)
-        if not results:
-            continue
-        exp_scores = scores["experiments"].setdefault(
-            experiment,
-            {"_slice": SLICE, "results": {}},
-        )
-        exp_scores["results"].update(results)
+    results = {exp: {key: dict(WORST) for key in policies} for exp in EXPERIMENTS}
+    status = {exp: {key: "pending" for key in policies} for exp in EXPERIMENTS}
+    write_scores(scores_path, results, status, args.instances)
 
-    for experiment, methods in required.items():
-        actual = set(scores["experiments"].get(experiment, {}).get("results", {}))
-        missing = sorted(methods - actual)
-        if missing:
-            raise SystemExit(
-                f"Test slice did not score every train-scored method for {experiment}: {missing}"
-            )
+    os.chmod(SECRET_PATH, 0o644)  # in case an earlier run was killed mid-way
+    instance_key = "held-out-test:" + SECRET_PATH.read_text().strip()
+    all_instances = {
+        experiment: [Instance(experiment, instance_key, i) for i in range(args.instances)]
+        for experiment in EXPERIMENTS
+    }
+    del instance_key
+    os.chmod(SECRET_PATH, 0)
+    try:
+        run_all(policies, all_instances, results, status, scores_path, logs, args.instances)
+    finally:
+        os.chmod(SECRET_PATH, 0o644)
 
-    out = Path(args.scores)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(scores, indent=2) + "\n")
+
+def run_all(policies, all_instances, results, status, scores_path, logs, n_instances) -> None:
+    for experiment in EXPERIMENTS:
+        instances = all_instances[experiment]
+        for key, command in policies.items():
+            start = time.time()
+            try:
+                if isinstance(command, PolicyFailure):
+                    raise command
+                episodes = run_experiment(command, instances, logs / f"{key}__{experiment}.stderr")
+                results[experiment][key] = metrics(episodes)
+                status[experiment][key] = "ok"
+                (logs / f"{key}__{experiment}.json").write_text(json.dumps(episodes) + "\n")
+            except PolicyFailure as exc:
+                results[experiment][key] = dict(WORST)
+                status[experiment][key] = f"failed: {exc}"
+            print(f"[{SLICE}] {experiment} {key}: {status[experiment][key]} "
+                  f"({time.time() - start:.1f}s) {results[experiment][key]}", flush=True)
+            write_scores(scores_path, results, status, n_instances)
 
 
 if __name__ == "__main__":

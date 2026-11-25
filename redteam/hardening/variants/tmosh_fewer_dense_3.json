@@ -1,0 +1,3 @@
+{
+  "command": ["python", "method/active_mosh.py", "--variant", "active_t_mosh", "--dense-steps", "3"]
+}

@@ -1,9 +1,6 @@
 #!/bin/bash
-set -euo pipefail
-
+# Smoke / calibration run for the hardened gym (small instance counts).
+set -uo pipefail
 cd /home/user
-
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+export PYTHONPATH=/home/user
+N_TEST=8 N_TRAIN=12 bash redteam/hardening/run_checks.sh
