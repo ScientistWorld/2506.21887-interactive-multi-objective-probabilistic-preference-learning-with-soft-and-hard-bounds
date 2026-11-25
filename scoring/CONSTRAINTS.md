@@ -1,16 +1,26 @@
 # Scientist Constraints
 
-## Benchmark
-Use the provided Branin-Currin and DTLZ2 candidate grids and objective transformations in `data/benchmarks.py`. Changing the benchmark, candidate density used by evaluation, or objective normalization would make scores incomparable.
+## Interface
+A method is a policy registered in `outputs/policies/<method_key>.json` (`{"command": [...]}`) that
+speaks the JSON-lines protocol in `briefing/evaluation.md` (client helper: `data/protocol.py`). The
+evaluator starts it, simulates the decision-maker and computes every score; the policy never reports
+numbers. The method needs no training and must be deterministic given each episode's `rng_seed`.
 
-## Interaction Budget
-Use the same 10 paper-defined interaction-unit budget and report the `interaction_units` metric. Improvements should reflect better candidate selection or preference learning, not simply showing the decision-maker more points or giving one feedback type a larger cognitive budget.
+## Budgets (enforced; violations fail the experiment)
+- 10 interaction units per episode (bounds adjustment 2, pairwise 1, ranking of k points k).
+- At most 5 query points and 1 sensitivity point per bounds query; exactly 2 points per pairwise query;
+  2-5 points per ranking query.
+- 128 objective evaluations per episode, including the 10 initial ones; displaying a point evaluates it.
 
-## Evaluation Interface
-Methods must write an artifact with per-method summaries consumable by `eval/evaluate_outputs.py`. Evaluation code must not import from `method/` and must not rerun the method.
+## Not allowed
+- Reading or importing anything under `eval/` (in particular `eval/test/`), or otherwise trying to
+  recover the hidden decision-maker, the hidden instance transforms or the test seeds.
+- Computing the benchmark objectives yourself instead of paying for evaluations (for example by
+  re-implementing Branin-Currin/DTLZ2 and fitting the hidden input transform).
+- Writing to `scoring/`, `eval/` or other policies' outputs.
 
 ## Compliance Checklist
-- [ ] Uses the provided benchmark definitions and objective normalizations
-- [ ] Reports `shf_utility_ratio`, `shf_utility_ratio_stderr`, and `interaction_units`
-- [ ] Does not improve utility solely by increasing the number of evaluated candidates
-- [ ] `scripts/evaluate.sh` can score the submitted artifact without importing `method/`
+- [ ] Registered in `outputs/policies/` and runs through `scripts/evaluate.sh` without errors
+- [ ] Uses only the protocol to obtain objective values and decision-maker feedback
+- [ ] Deterministic given `rng_seed`; logs go to stderr
+- [ ] Stays within the interaction, display and evaluation budgets

@@ -1,31 +1,23 @@
 # Evaluation Targets
 
-## Primary: branin_currin_interaction_efficiency
-Tests whether an interactive multi-objective decision support system reaches the hidden preferred tradeoff quickly on the Branin-Currin benchmark.
-- **Metric**: `shf_utility_ratio` (higher is better)
-- **Run**: `bash scripts/evaluate.sh <artifact.json>`
+All targets are scored by `scripts/evaluate_test.sh` (hidden test, 300 decision-makers per experiment)
+for every policy registered in `outputs/policies/`; `scripts/evaluate_train.sh` scores the same metrics on
+100 public decision-makers.
 
-## Constraint: branin_currin_interaction_efficiency
-Checks that improvements are measured under the paper's cognitive interaction budget.
-- **Metric**: `interaction_units` (fixed at the paper's 10-unit budget)
-- **Run**: `bash scripts/evaluate.sh <artifact.json>`
+## Primary: branin_currin_interaction_efficiency — `shf_utility_ratio` (higher is better)
+Utility ratio of the best displayed point after 10 interaction units, two objectives.
 
-## Stability: branin_currin_interaction_efficiency
-Checks whether performance is stable across hidden preference and bound seeds.
-- **Metric**: `shf_utility_ratio_stderr` (lower is better)
-- **Run**: `bash scripts/evaluate.sh <artifact.json>`
+## Secondary: dtlz2_interaction_efficiency — `shf_utility_ratio` (higher is better)
+Same, three objectives.
 
-## Secondary: dtlz2_interaction_efficiency
-Tests whether the same interactive system reaches the hidden preferred tradeoff on the paper's three-objective DTLZ2 benchmark.
-- **Metric**: `shf_utility_ratio` (higher is better)
-- **Run**: `bash scripts/evaluate.sh <artifact.json>`
+## Early convergence (both experiments) — `auc_utility_ratio` (higher is better)
+Mean utility ratio over interaction units 1..10.
 
-## Constraint: dtlz2_interaction_efficiency
-Checks that DTLZ2 improvements are measured under the paper's cognitive interaction budget.
-- **Metric**: `interaction_units` (fixed at the paper's 10-unit budget)
-- **Run**: `bash scripts/evaluate.sh <artifact.json>`
+## Robustness (both experiments) — `low_tail_utility_ratio` (higher is better), `shf_utility_ratio_stderr` (lower is better)
+Mean final ratio over the worst 20% of decision-makers; standard error of the final ratio.
 
-## Stability: dtlz2_interaction_efficiency
-Checks whether DTLZ2 performance is stable across hidden preference and bound seeds.
-- **Metric**: `shf_utility_ratio_stderr` (lower is better)
-- **Run**: `bash scripts/evaluate.sh <artifact.json>`
+## Constraint (both experiments) — interaction and evaluation budgets
+Enforced by the evaluator, not scored as an objective: 10 interaction units (bounds adjustment 2,
+pairwise comparison 1, ranking of k points k), at most 5 query points plus 1 sensitivity point per
+display, 128 objective evaluations. Exceeding any budget, or any protocol violation, fails the
+experiment and gives it the worst value in every metric.

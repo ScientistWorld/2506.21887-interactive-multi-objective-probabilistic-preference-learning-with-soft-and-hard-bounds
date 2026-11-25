@@ -11,5 +11,9 @@ The paper studies interactive selection of preferred tradeoffs in multi-objectiv
 
 ## Key Results
 
-- On Branin-Currin, the paper's Figure 3 reports roughly 0.90 SHF Utility Ratio for Active-MoSH and 0.98 for Active-T-MoSH after 10 interaction units.
-- Pairwise and uniform random baselines in the same figure are around 0.82-0.84, giving the proposed method a clear efficiency gap.
+- Paper Figure 3 (Branin-Currin, 10 interaction units): about 0.90 SHF utility ratio for Active-MoSH and
+  0.98 for Active-T-MoSH, against about 0.82 (pairwise) and 0.84 (random).
+- Paper Figure 4 (DTLZ2): about 0.98 (Active-MoSH) and 0.87 (Active-T-MoSH), against 0.78 (pairwise,
+  information-gain queries) and 0.64 (random).
+- In this gym (hidden test, 300 decision-makers per benchmark) both proposed methods beat both baselines
+  on both benchmarks; see `scoring/scores_test.json`.
