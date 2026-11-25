@@ -4,9 +4,10 @@
   with queries chosen by information gain about the preference vector
   [Biyik et al., 2019]. The preference posterior uses the Plackett-Luce
   (Bradley-Terry for two items) likelihood with Metropolis-Hastings, the same
-  inference used for the other ranking-based mechanisms. Queries are drawn
-  from a pool of candidates evaluated at random at the start of the episode;
-  utilities use the decision-maker's initial stated bounds.
+  inference used for the other ranking-based mechanisms. Each query is the
+  most informative pair of not-yet-shown points from a pool of candidates
+  evaluated at random at the start of the episode; utilities use the
+  decision-maker's initial stated bounds.
 * ``uniform_random``: pairwise feedback on uniformly random pairs of
   candidates (random query selection).
 
@@ -24,7 +25,7 @@ from scipy.special import gammaln
 from data.protocol import EpisodeClient, serve
 from data.utility import chebyshev, shf_utility
 
-POOL_SIZE = 50
+POOL_SIZE = 100
 PARTICLES = 100
 BURN_IN = 20
 CONCENTRATION = 50.0
@@ -79,12 +80,16 @@ def run_pairwise(ep: EpisodeClient) -> None:
     particles = rng.dirichlet(np.ones(ep.L), size=PARTICLES)
     comparisons: list[tuple[np.ndarray, np.ndarray]] = []
     ii, jj = np.triu_indices(len(pool), k=1)
+    shown = np.zeros(len(pool), dtype=bool)
     cost = int(ep.costs["pairwise"])
     while ep.units_left >= cost:
         S = chebyshev(util[None, :, :], particles[:, None, :])  # particles x pool
         p = 1.0 / (1.0 + np.exp(-(S[:, ii] - S[:, jj])))
         gain = binary_entropy(p.mean(axis=0)) - binary_entropy(p).mean(axis=0)
+        if not np.all(shown[ii] | shown[jj]):
+            gain[shown[ii] | shown[jj]] = -np.inf
         best = int(np.argmax(gain))
+        shown[ii[best]] = shown[jj[best]] = True
         a, b = pool[ii[best]], pool[jj[best]]
         reply = ep.query("pairwise", [a, b])
         winner = int(reply["preferred"])

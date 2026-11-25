@@ -55,10 +55,14 @@ SHF_ZETA = 2.0
 CHEB_GAMMA = 0.05
 Z_STAR = 1.0 + 2.0 * SHF_BETA * (0.5 * SHF_ZETA - 0.5)  # 1.25, saturated utility
 
-CANDIDATE_RADIUS = 0.45
-WARP_AMPLITUDE = 0.03
+CANDIDATE_RADIUS = 0.40
+WARP_AMPLITUDE = 0.07
 WARP_LENGTHSCALE = 0.3
 WARP_FEATURES = 32
+WARP_CLIP = 1.5
+# The decision-maker's initial hard bound is over-optimistic in one objective:
+# it sits this far above the ideal point's value there (paper A.4.1 case 1).
+ASPIRATION = (0.05, 0.25)
 
 DM_OBS_NOISE = 0.02
 DM_STEP_NOISE = 0.05
@@ -151,6 +155,11 @@ def seed_int(*parts: object) -> int:
 class Instance:
     """One benchmark instance plus one hidden decision-maker."""
 
+    candidate_radius = CANDIDATE_RADIUS
+    warp_amplitude = WARP_AMPLITUDE
+    warp_clip = WARP_CLIP
+    aspiration = ASPIRATION
+
     def __init__(self, experiment: str, instance_key: str, index: int):
         spec = EXPERIMENTS[experiment]
         self.experiment = experiment
@@ -165,7 +174,7 @@ class Instance:
 
         direction = rng.normal(size=(N, d))
         direction /= np.linalg.norm(direction, axis=1, keepdims=True)
-        radius = CANDIDATE_RADIUS * rng.uniform(size=N) ** (1.0 / d)
+        radius = self.candidate_radius * rng.uniform(size=N) ** (1.0 / d)
         X = 0.5 + direction * radius[:, None]
 
         A = rng.normal(size=(d, d))
@@ -174,8 +183,8 @@ class Instance:
         W = rng.normal(size=(WARP_FEATURES, d)) / WARP_LENGTHSCALE
         phase = rng.uniform(0.0, 2.0 * math.pi, size=WARP_FEATURES)
         amp = rng.normal(size=(WARP_FEATURES, d))
-        warp = WARP_AMPLITUDE * math.sqrt(2.0 / WARP_FEATURES) * np.cos(X @ W.T + phase) @ amp
-        warp = np.clip(warp, -2.0 * WARP_AMPLITUDE, 2.0 * WARP_AMPLITUDE)
+        warp = self.warp_amplitude * math.sqrt(2.0 / WARP_FEATURES) * np.cos(X @ W.T + phase) @ amp
+        warp = np.clip(warp, -self.warp_clip * self.warp_amplitude, self.warp_clip * self.warp_amplitude)
         Z = np.clip(0.5 + (X - 0.5) @ Q.T + warp, 0.0, 1.0)
         F = RAW_BENCHMARKS[spec["benchmark"]](Z)
         lo = F.min(axis=0)
@@ -207,17 +216,25 @@ class Instance:
         violation = np.sum(np.maximum(hard - Y, 0.0), axis=1)
         self.dm_value = np.where(np.isfinite(scal), scal, floor - 1.0 - violation)
 
-        # Initial stated bounds: an imprecise prior, possibly excluding the ideal point.
+        self.hard0, self.soft0 = self.initial_bounds(rng, Y, hard, soft)
+        self.step_scale = float(rng.uniform(0.7, 1.3))
+        self.initial = [int(i) for i in rng.choice(N, size=BUDGET["initial_points"], replace=False)]
+
+    def initial_bounds(self, rng, Y, hard, soft):
+        """The decision-maker's initial stated bounds: an imprecise prior whose
+        hard bound is over-optimistic (excludes the ideal point) in one objective."""
+        L = len(hard)
+        over = int(rng.integers(L))
         h0 = None
-        for _ in range(1000):
-            h0 = np.clip(hard + rng.uniform(-0.15, 0.35, size=L), 0.0, 0.9)
+        for attempt in range(1000):
+            h0 = hard + rng.uniform(-0.1, 0.2, size=L)
+            if self.aspiration is not None:
+                h0[over] = self.y_star[over] + (0.97 ** attempt) * rng.uniform(*self.aspiration)
+            h0 = np.clip(h0, 0.0, 0.9)
             if np.mean(np.all(Y > h0, axis=1)) >= 0.01:
                 break
         s0 = np.clip(soft + rng.normal(0.0, 0.1, size=L), h0 + 0.1, 1.0)
-        self.hard0 = h0
-        self.soft0 = s0
-        self.step_scale = float(rng.uniform(0.7, 1.3))
-        self.initial = [int(i) for i in rng.choice(N, size=BUDGET["initial_points"], replace=False)]
+        return h0, s0
 
     def public_start(self, episode: int) -> dict:
         return {
