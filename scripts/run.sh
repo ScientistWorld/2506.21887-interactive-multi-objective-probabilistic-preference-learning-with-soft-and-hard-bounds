@@ -1,8 +1,9 @@
 #!/bin/bash
-set -uo pipefail
+set -euo pipefail
 
 cd /home/user
 
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
-# Red-team audit (temporary; restored to the gym's run.sh afterwards).
-bash redteam/run_all.sh
+bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
