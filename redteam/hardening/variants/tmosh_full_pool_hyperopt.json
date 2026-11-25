@@ -1,3 +1,0 @@
-{
-  "command": ["python", "method/active_mosh.py", "--variant", "active_t_mosh", "--full-pool", "--fill-display", "--gp-hyperopt"]
-}
