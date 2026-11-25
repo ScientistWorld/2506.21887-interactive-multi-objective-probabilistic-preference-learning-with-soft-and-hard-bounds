@@ -1,5 +1,12 @@
 # Progress
 
+## Current state (iteration 11, hardening)
+
+The gym was rebuilt around an evaluator-side decision-maker oracle; see `HARDENING.md` for what changed,
+the verification results and the remaining limitations, and `briefing/evaluation.md` for the policy
+protocol. The sections below describe earlier iterations and the old artifact-based interface.
+
+
 ## What Works
 
 - Active-MoSH method code runs end-to-end on the Branin-Currin and DTLZ2 synthetic benchmarks at reduced scale.

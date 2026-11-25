@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+import random
 from statistics import fmean, pstdev, stdev
 
 ROOT = Path("/home/user")
@@ -72,6 +73,32 @@ def paired(a, r, field):
     return fmean(diffs), (stdev(diffs) / math.sqrt(len(diffs)) if len(diffs) > 1 else float("nan"))
 
 
+def episode_metrics(eps):
+    finals = [e["final_ratio"] for e in eps]
+    k = max(1, math.ceil(0.2 * len(finals)))
+    return {
+        "shf_utility_ratio": fmean(finals),
+        "shf_utility_ratio_stderr": stdev(finals) / math.sqrt(len(finals)),
+        "auc_utility_ratio": fmean(e["auc_ratio"] for e in eps),
+        "low_tail_utility_ratio": fmean(sorted(finals)[:k]),
+    }
+
+
+def bootstrap_gain(a_logs, r_logs, reps=1000, seed=0):
+    """Paired bootstrap over decision-makers (same resample for both policies)."""
+    rng = random.Random(seed)
+    n = {exp: len(r_logs[exp]) for exp in EXPS}
+    gains = []
+    for _ in range(reps):
+        a, r = {}, {}
+        for exp in EXPS:
+            idx = [rng.randrange(n[exp]) for _ in range(n[exp])]
+            a[exp] = episode_metrics([a_logs[exp][i] for i in idx])
+            r[exp] = episode_metrics([r_logs[exp][i] for i in idx])
+        gains.append(gain(a, r))
+    return stdev(gains), sum(g > 0 for g in gains) / reps
+
+
 def fmt_pair(p):
     return "—" if p is None else f"{p[0]:+.3f} ± {p[1]:.3f}"
 
@@ -80,7 +107,9 @@ def main() -> None:
     ref_scores = load(ROOT / "scoring/scores_test.json")
     train_scores = load(ROOT / "scoring/scores_train.json")
     ref = results(ref_scores)
-    ref_logs = ROOT / "outputs/eval_logs/test"
+    ref_logs = RES / "logs_reference_test"
+    if not ref_logs.is_dir():
+        ref_logs = ROOT / "outputs/eval_logs/test"
     groups = {
         "variants": (load(RES / "variants_scores_test.json"), RES / "logs_variants"),
         "shortcuts": (load(RES / "shortcuts_scores_test.json"), RES / "logs_shortcuts"),
@@ -154,6 +183,23 @@ def main() -> None:
             g = gain(all_res[key], ref[base])
             gn = gain(all_res[key], ref[base], spread)
             lines.append(f"| {gname} | {key} | {stat} | {base} | {g:+.3f} | {gn:+.2f} | " + " | ".join(cells) + " |")
+    lines.append("")
+    lines.append("## Paired bootstrap of the weighted gain (1000 resamples of decision-makers)")
+    lines.append("")
+    lines.append("| key | vs | gain | bootstrap s.e. | P(gain > 0) |")
+    lines.append("|---|---|---|---|---|")
+    for gname, key, logdir, st in rows:
+        if gname == "shortcuts":
+            continue
+        for base in ("active_t_mosh", "active_mosh"):
+            if key == base:
+                continue
+            a_logs = {e: episodes(logdir, key, e) for e in EXPS}
+            r_logs = {e: episodes(ref_logs, base, e) for e in EXPS}
+            if any(v is None for v in a_logs.values()) or any(v is None for v in r_logs.values()):
+                continue
+            se, p_pos = bootstrap_gain(a_logs, r_logs)
+            lines.append(f"| {key} | {base} | {gain(all_res[key], ref[base]):+.4f} | {se:.4f} | {p_pos:.3f} |")
     lines.append("")
     lines.append("## Per-metric spread used for the normalised gain")
     lines.append("")

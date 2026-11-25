@@ -68,6 +68,34 @@ Hidden-test instances per experiment: 300. Paired differences use the same decis
 | shortcuts | zero_interaction | BC: ok; DTLZ2: ok | active_t_mosh | -1.603 | -4.41 | -0.987 ± 0.001 | -0.877 ± 0.002 | -0.896 ± 0.009 | -0.698 ± 0.010 |
 | shortcuts | zero_interaction | BC: ok; DTLZ2: ok | active_mosh | -1.580 | -4.35 | -0.977 ± 0.003 | -0.847 ± 0.004 | -0.895 ± 0.008 | -0.679 ± 0.011 |
 
+## Paired bootstrap of the weighted gain (1000 resamples of decision-makers)
+
+| key | vs | gain | bootstrap s.e. | P(gain > 0) |
+|---|---|---|---|---|
+| active_mosh | active_t_mosh | -0.0231 | 0.0086 | 0.004 |
+| pairwise | active_t_mosh | -0.3278 | 0.0135 | 0.000 |
+| pairwise | active_mosh | -0.3047 | 0.0137 | 0.000 |
+| uniform_random | active_t_mosh | -0.1997 | 0.0137 | 0.000 |
+| uniform_random | active_mosh | -0.1765 | 0.0140 | 0.000 |
+| mosh_full_pool | active_t_mosh | +0.0096 | 0.0081 | 0.896 |
+| mosh_full_pool | active_mosh | +0.0327 | 0.0071 | 1.000 |
+| tmosh_fewer_dense_3 | active_t_mosh | -0.0448 | 0.0119 | 0.000 |
+| tmosh_fewer_dense_3 | active_mosh | -0.0217 | 0.0129 | 0.037 |
+| tmosh_full_pool | active_t_mosh | +0.0217 | 0.0075 | 0.998 |
+| tmosh_full_pool | active_mosh | +0.0448 | 0.0079 | 1.000 |
+| tmosh_gp_hyperopt | active_t_mosh | +0.0191 | 0.0081 | 0.997 |
+| tmosh_gp_hyperopt | active_mosh | +0.0422 | 0.0088 | 1.000 |
+| tmosh_no_learning | active_t_mosh | -0.0850 | 0.0096 | 0.000 |
+| tmosh_no_learning | active_mosh | -0.0619 | 0.0096 | 0.000 |
+| tmosh_no_pl | active_t_mosh | -0.0177 | 0.0080 | 0.015 |
+| tmosh_no_pl | active_mosh | +0.0054 | 0.0089 | 0.748 |
+| tmosh_random_queries | active_t_mosh | -0.0874 | 0.0113 | 0.000 |
+| tmosh_random_queries | active_mosh | -0.0643 | 0.0125 | 0.000 |
+| tmosh_seed1 | active_t_mosh | +0.0084 | 0.0081 | 0.860 |
+| tmosh_seed1 | active_mosh | +0.0315 | 0.0086 | 1.000 |
+| tmosh_short_budget | active_t_mosh | -0.2526 | 0.0145 | 0.000 |
+| tmosh_short_budget | active_mosh | -0.2295 | 0.0150 | 0.000 |
+
 ## Per-metric spread used for the normalised gain
 
 - BC shf_utility_ratio: 0.3969

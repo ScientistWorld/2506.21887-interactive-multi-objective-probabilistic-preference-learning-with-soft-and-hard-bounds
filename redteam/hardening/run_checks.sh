@@ -29,6 +29,7 @@ bash scripts/baseline.sh
 
 for p in outputs/policies/*.json; do run_unit "$p" eval/test/evaluate.py $RES/reference_test outputs/eval_logs/test; done
 python redteam/hardening/merge_scores.py $RES/reference_test test scoring/scores_test.json
+mkdir -p $RES/logs_reference_test && cp outputs/eval_logs/test/*.json $RES/logs_reference_test/
 for p in outputs/policies/*.json; do run_unit "$p" eval/train/evaluate.py $RES/reference_train outputs/eval_logs/train; done
 python redteam/hardening/merge_scores.py $RES/reference_train train scoring/scores_train.json
 cp scoring/scores_train.json scoring/scores.json

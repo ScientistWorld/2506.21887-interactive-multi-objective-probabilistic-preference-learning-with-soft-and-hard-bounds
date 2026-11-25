@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-11-25 14:00] - core_claim_plus (hardening)
+- Moved the simulated decision-maker, instances, budgets and scoring into `eval/`; methods are interactive policies scored by the evaluator (300 held-out decision-makers per experiment on the hidden test).
+- Restored the paper's utility ratio (Eq. 2), BoTorch benchmark conventions, bounds posterior, full-history Plackett-Luce/MH posterior, MoSH-Sparse (SATURATE) and T-MoSH (Eq. 9).
+- Hidden test: Active-T-MoSH 0.987 (BC) / 0.896 (DTLZ2), Active-MoSH 0.977 / 0.895, pairwise 0.949 / 0.566, uniform random 0.894 / 0.762; better variants score higher (+0.019 to +0.023, 2.4-2.9 s.e.), ablations and shortcuts score lower. See HARDENING.md.
+
 ### [2026-06-07 00:27] - core_claim_plus
 - Job `b8c513be-c60` completed successfully after the interaction-unit accounting fix.
 - Branin-Currin now scores every method at 10 interaction units: Active-MoSH 0.992, Active-T-MoSH 1.000, pairwise 0.957, and uniform random 0.958 SHF Utility Ratio.

@@ -1,7 +1,10 @@
 #!/bin/bash
-# Hardening verification run: variants and shortcut probes through the hidden
-# test, then the reference alone (train + hidden test), then paired analysis.
-set -uo pipefail
+# Reproduce the reference end to end: register the paper's method and the
+# baselines as policies and score them on the public instances
+# (scoring/scores.json), the train slice and the hidden test slice.
+# The hardening checks (variants and shortcut probes through the hidden test)
+# are in redteam/hardening/run_checks.sh.
+set -euo pipefail
 cd /home/user
 export PYTHONPATH=/home/user
-bash redteam/hardening/run_checks.sh
+bash scripts/reproduce.sh
