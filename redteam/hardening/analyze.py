@@ -140,7 +140,7 @@ def main() -> None:
             rows.append((gname, key, logdir, st.get(key, {})))
     all_res = dict(attempts)
     for gname, key, logdir, st in rows:
-        base_keys = ["active_t_mosh"] + (["active_mosh"] if gname != "variants" else [])
+        base_keys = ["active_t_mosh", "active_mosh"]
         for base in base_keys:
             if base not in ref or key == base:
                 continue
