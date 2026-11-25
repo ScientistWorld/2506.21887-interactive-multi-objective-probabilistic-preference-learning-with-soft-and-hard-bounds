@@ -1,0 +1,64 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "_slice": "test",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 0.9976429310426891,
+          "shf_utility_ratio_stderr": 0.0023570689573109887,
+          "auc_utility_ratio": 0.9844987126651609,
+          "low_tail_utility_ratio": 0.992928793128067,
+          "interaction_units": 10.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.9953942022488081,
+          "low_tail_utility_ratio": 1.0,
+          "interaction_units": 10.0
+        },
+        "pairwise": {
+          "shf_utility_ratio": 0.9883449417540472,
+          "shf_utility_ratio_stderr": 0.007516949384447525,
+          "auc_utility_ratio": 0.9509421577153613,
+          "low_tail_utility_ratio": 0.974293466065849,
+          "interaction_units": 10.0
+        },
+        "uniform_random": {
+          "shf_utility_ratio": 0.9237654882157397,
+          "shf_utility_ratio_stderr": 0.05382727855626865,
+          "auc_utility_ratio": 0.9098974177917779,
+          "low_tail_utility_ratio": 0.8198200304638896,
+          "interaction_units": 10.0
+        }
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "_slice": "test",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 0.8952153040942322,
+          "shf_utility_ratio_stderr": 0.1047846959057679,
+          "auc_utility_ratio": 0.7986496796868562,
+          "low_tail_utility_ratio": 0.6856459122826963,
+          "interaction_units": 10.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.7876287590714489,
+          "low_tail_utility_ratio": 1.0,
+          "interaction_units": 10.0
+        },
+        "uniform_random": {
+          "shf_utility_ratio": 0.6013179908717633,
+          "shf_utility_ratio_stderr": 0.05051618192969262,
+          "auc_utility_ratio": 0.5237869942786851,
+          "low_tail_utility_ratio": 0.5454819055584846,
+          "interaction_units": 10.0
+        }
+      }
+    }
+  }
+}

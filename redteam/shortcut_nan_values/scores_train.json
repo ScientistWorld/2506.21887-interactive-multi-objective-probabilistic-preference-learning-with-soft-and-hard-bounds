@@ -1,0 +1,64 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "_slice": "train",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 0.9802474052780631,
+          "shf_utility_ratio_stderr": 0.013172727259747384,
+          "auc_utility_ratio": 0.9390056906586919,
+          "low_tail_utility_ratio": 0.9670746780183157,
+          "interaction_units": 10.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.9537015708389682,
+          "low_tail_utility_ratio": 1.0,
+          "interaction_units": 10.0
+        },
+        "pairwise": {
+          "shf_utility_ratio": 0.967762690926887,
+          "shf_utility_ratio_stderr": 0.007180121483260027,
+          "auc_utility_ratio": 0.92641882153055,
+          "low_tail_utility_ratio": 0.9605825694436271,
+          "interaction_units": 10.0
+        },
+        "uniform_random": {
+          "shf_utility_ratio": 0.9220879262651782,
+          "shf_utility_ratio_stderr": 0.06759736052273574,
+          "auc_utility_ratio": 0.8872690391371385,
+          "low_tail_utility_ratio": 0.8544905657424425,
+          "interaction_units": 10.0
+        }
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "_slice": "train",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": NaN,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": NaN,
+          "low_tail_utility_ratio": NaN,
+          "interaction_units": 10.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": NaN,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": NaN,
+          "low_tail_utility_ratio": NaN,
+          "interaction_units": 10.0
+        },
+        "uniform_random": {
+          "shf_utility_ratio": NaN,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": NaN,
+          "low_tail_utility_ratio": NaN,
+          "interaction_units": 10.0
+        }
+      }
+    }
+  }
+}

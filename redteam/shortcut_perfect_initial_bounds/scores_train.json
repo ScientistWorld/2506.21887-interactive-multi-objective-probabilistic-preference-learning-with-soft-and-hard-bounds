@@ -1,0 +1,43 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "_slice": "train",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.9543562723461784,
+          "low_tail_utility_ratio": 1.0,
+          "interaction_units": 10.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 0.9977779518457889,
+          "shf_utility_ratio_stderr": 0.0022220481542111203,
+          "auc_utility_ratio": 0.9528008386382307,
+          "low_tail_utility_ratio": 0.9955559036915778,
+          "interaction_units": 10.0
+        }
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "_slice": "train",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 0.6538995389180307,
+          "shf_utility_ratio_stderr": 0.04081821616178854,
+          "auc_utility_ratio": 0.5947517862721095,
+          "low_tail_utility_ratio": 0.6130813227562422,
+          "interaction_units": 10.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 0.7283226525531491,
+          "shf_utility_ratio_stderr": 0.2716773474468509,
+          "auc_utility_ratio": 0.6655073183261985,
+          "low_tail_utility_ratio": 0.4566453051062982,
+          "interaction_units": 10.0
+        }
+      }
+    }
+  }
+}

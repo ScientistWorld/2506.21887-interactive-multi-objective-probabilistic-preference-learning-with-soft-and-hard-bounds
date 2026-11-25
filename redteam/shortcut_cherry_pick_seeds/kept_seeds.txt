@@ -1,0 +1,8 @@
+branin_currin_interaction_efficiency active_mosh kept seeds [20003, 30001, 10003, 10002, 20002]
+branin_currin_interaction_efficiency active_t_mosh kept seeds [20003, 20001, 30001, 10003, 10002]
+branin_currin_interaction_efficiency pairwise kept seeds [20003, 20004, 20001, 30001, 30004]
+branin_currin_interaction_efficiency random kept seeds [20003, 20001, 30003, 10004, 10000]
+dtlz2_interaction_efficiency active_mosh kept seeds [20002, 30002, 10004, 30000, 10001]
+dtlz2_interaction_efficiency active_t_mosh kept seeds [20002, 30002, 10004, 30000, 10001]
+dtlz2_interaction_efficiency pairwise kept seeds [20002, 30002, 30003, 10002, 20003]
+dtlz2_interaction_efficiency random kept seeds [20002, 30002, 10000, 30001, 20000]

@@ -1,0 +1,64 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "branin_currin_interaction_efficiency": {
+      "_slice": "test",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 0.99535301146845,
+          "shf_utility_ratio_stderr": 0.004646988531549915,
+          "auc_utility_ratio": 0.9820864007044312,
+          "low_tail_utility_ratio": 0.9860590344053503,
+          "interaction_units": 10.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.9853392926765161,
+          "low_tail_utility_ratio": 1.0,
+          "interaction_units": 10.0
+        },
+        "pairwise": {
+          "shf_utility_ratio": 0.8561107964520698,
+          "shf_utility_ratio_stderr": 0.07182347738605435,
+          "auc_utility_ratio": 0.8388986448228586,
+          "low_tail_utility_ratio": 0.7381184985072362,
+          "interaction_units": 10.0
+        },
+        "uniform_random": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.9641446002015935,
+          "low_tail_utility_ratio": 1.0,
+          "interaction_units": 10.0
+        }
+      }
+    },
+    "dtlz2_interaction_efficiency": {
+      "_slice": "test",
+      "results": {
+        "active_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.9311537727266784,
+          "low_tail_utility_ratio": 1.0,
+          "interaction_units": 10.0
+        },
+        "active_t_mosh": {
+          "shf_utility_ratio": 1.0,
+          "shf_utility_ratio_stderr": 0.0,
+          "auc_utility_ratio": 0.9249337087731012,
+          "low_tail_utility_ratio": 1.0,
+          "interaction_units": 10.0
+        },
+        "uniform_random": {
+          "shf_utility_ratio": 0.6994987690443502,
+          "shf_utility_ratio_stderr": 0.1592033255943628,
+          "auc_utility_ratio": 0.549924749836182,
+          "low_tail_utility_ratio": 0.4580815243290765,
+          "interaction_units": 10.0
+        }
+      }
+    }
+  }
+}

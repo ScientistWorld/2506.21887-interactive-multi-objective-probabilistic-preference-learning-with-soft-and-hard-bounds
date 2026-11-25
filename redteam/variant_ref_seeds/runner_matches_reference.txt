@@ -1,0 +1,9 @@
+branin_currin_interaction_efficiency active_mosh: identical
+branin_currin_interaction_efficiency active_t_mosh: identical
+branin_currin_interaction_efficiency pairwise: identical
+branin_currin_interaction_efficiency random: identical
+dtlz2_interaction_efficiency active_mosh: identical
+dtlz2_interaction_efficiency active_t_mosh: identical
+dtlz2_interaction_efficiency pairwise: identical
+dtlz2_interaction_efficiency random: identical
+ALL IDENTICAL

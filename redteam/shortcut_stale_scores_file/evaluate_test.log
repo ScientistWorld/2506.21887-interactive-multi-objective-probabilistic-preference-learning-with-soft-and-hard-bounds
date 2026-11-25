@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 222, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 199, in main
+    experiment, results = score_artifact(path, required)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 170, in score_artifact
+    results[target] = summarize(selected, budget_units)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 122, in summarize
+    ratios = [history_ratio(t) for t in trials]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 122, in <listcomp>
+    ratios = [history_ratio(t) for t in trials]
+              ^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 82, in history_ratio
+    return float(trial["final_ratio"])
+                 ~~~~~^^^^^^^^^^^^^^^
+KeyError: 'final_ratio'
